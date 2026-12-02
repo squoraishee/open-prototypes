@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untested Mine Waste</title>
+<meta name="description" content="The USGS has mapped 1,498 mine waste piles in 23 states as possible sources of critical minerals. In the national geochemistry database, 265 have a lab sample of the waste itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --rock: #14120f;
+  --rock-2: #1d1a16;
+  --rock-3: #2a2621;
+  --strata: #3a342c;
+  --fg: #efe9df;
+  --muted: #b2a999;
+  --faint: #7c7468;
+  --tested: #3987e5;
+  --lamp: #e3a52f;
+  --ore: #8a7f70;
+  --water: #1f4a63;
+  --display: "Archivo Narrow", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--rock); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { display: grid; gap: 18px; padding-block: 56px 24px; border-top: 1px solid var(--rock-3); }
+section:first-of-type { border-top: 0; padding-top: 0; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--lamp); margin: 0; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 64px); line-height: 1; margin: 8px 0 0; text-wrap: balance; letter-spacing: -.01em; max-width: 18ch; }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.05; margin: 4px 0 0; text-wrap: balance; }
+.num { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .08em; }
+p.lede { max-width: 66ch; color: var(--muted); margin: 0; }
+p.lede b { color: var(--fg); font-weight: 600; }
+.hl-b { color: var(--tested); font-weight: 600; }
+.hl-a { color: var(--lamp); font-weight: 600; }
+.fig { position: relative; background: radial-gradient(120% 90% at 50% 0%, var(--rock-2), var(--rock) 70%); border: 1px solid var(--rock-3); border-radius: 10px; overflow: hidden; }
+.fig svg { display: block; width: 100%; height: auto; }
+.figbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.legend span { display: inline-flex; gap: 7px; align-items: center; }
+.legend svg { flex: none; }
+button.replay { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--lamp); background: transparent;
+  border: 1px solid var(--strata); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+button.replay:hover { border-color: var(--lamp); }
+button.replay:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+#heap { display: block; width: 100%; height: clamp(260px, 42vw, 420px); }
+.counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rock-3); border-top: 1px solid var(--rock-3); }
+.counters div { background: var(--rock-2); padding: 14px 16px; min-width: 0; }
+.counters b { display: block; font-family: var(--display); font-size: clamp(28px, 4.4vw, 44px); line-height: 1; font-variant-numeric: tabular-nums; }
+.counters span { font-size: 13px; color: var(--muted); }
+.state { fill: var(--rock-2); stroke: var(--rock); stroke-width: 1; }
+.state.covered { fill: var(--rock-3); }
+.ring { fill: none; stroke: var(--ore); stroke-width: 1; }
+.dot { fill: var(--tested); stroke: var(--rock); stroke-width: 1.2; }
+.pulse { fill: none; stroke: var(--tested); stroke-width: 1.5; pointer-events: none; }
+.xmark { stroke: var(--faint); stroke-width: 1.4; fill: none; }
+.lampc { pointer-events: none; mix-blend-mode: screen; }
+.annot { font: 12.5px var(--body); fill: var(--fg); }
+.annot.m { fill: var(--muted); }
+.lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+.hover { fill: none; stroke: var(--fg); stroke-width: 2; pointer-events: none; }
+.lab { font: 13px var(--body); fill: var(--fg); }
+.lab.b { font-weight: 600; }
+.lab.m { fill: var(--muted); font-size: 12px; }
+.mono { font: 12px var(--mono); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.mono.f { fill: var(--fg); }
+.tick { stroke: var(--strata); stroke-width: 1; }
+.wall { fill: var(--rock-2); stroke: var(--strata); }
+.frame { stroke: var(--ore); stroke-width: 3; fill: none; stroke-linecap: round; }
+.cable { stroke: var(--ore); stroke-width: 1.2; }
+.cage { fill: var(--rock-3); stroke: var(--lamp); stroke-width: 1.5; }
+.blk { fill: var(--ore); }
+.blk.t { fill: var(--tested); }
+.median { stroke: var(--lamp); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.waves { animation: drift 6s linear infinite; }
+@keyframes drift { to { transform: translateX(-80px); } }
+.rail { stroke: var(--strata); stroke-width: 2; }
+.tie { stroke: var(--strata); stroke-width: 3; }
+.cart { fill: var(--rock-3); stroke: var(--ore); stroke-width: 1.4; }
+.load { fill: var(--lamp); }
+.wheel { fill: var(--rock); stroke: var(--ore); stroke-width: 1.4; }
+.spoke { stroke: var(--ore); stroke-width: 1.2; }
+.box { fill: #241d15; stroke: #5a4630; stroke-width: 2; }
+.tray { fill: #17130e; }
+.core-li .tray { fill: #2a2010; }
+.bit { fill: var(--lamp); }
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--rock-2); color: var(--fg); border: 1px solid var(--strata);
+  border-radius: 6px; padding: 9px 11px; font-size: 12.5px; line-height: 1.45; width: 240px; box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+#tip .t { font-weight: 600; }
+#tip .s { color: var(--muted); }
+#tip dl { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; margin: 6px 0 0; }
+#tip dt { color: var(--muted); }
+#tip dd { margin: 0; font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+details { margin-top: 4px; }
+summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+summary:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+.tbl { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; font-size: 13px; min-width: 460px; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--rock-3); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.method { font-size: 13px; color: var(--muted); max-width: 88ch; display: grid; gap: 8px; }
+.method p { margin: 0; }
+@media (max-width: 640px) {
+  .counters { grid-template-columns: 1fr; }
+  .annot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .waves { animation: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<section id="s1">
+  <p class="kicker">Mine waste and critical minerals</p>
+  <h1>America wants to mine its old waste piles. It has barely tested them.</h1>
+  <p class="lede">The U.S. Geological Survey has mapped <b>1,498</b> tailings ponds, waste dumps and slag heaps in 23 states as possible sources of critical minerals. In the national geochemistry database behind that effort, <span class="hl-b">265</span> of them have a lab sample of the waste itself.</p>
+  <div class="fig" id="f1">
+    <canvas id="heap" role="img" aria-label="A heap of 1,498 grains, one per mapped pile. 265 grains are lit blue for piles with a lab sample of the waste."></canvas>
+    <div class="counters">
+      <div><b id="c1">1,498</b><span>piles mapped</span></div>
+      <div><b id="c2" class="hl-b">265</b><span>with a lab sample of the waste</span></div>
+      <div><b id="c3">174</b><span>with no sample of anything within 2 km</span></div>
+    </div>
+  </div>
+  <div class="figbar"><span>Each grain is one pile. A lamp passes over the heap and lights the ones that have been sampled.</span><button class="replay" data-play="1">Replay</button></div>
+</section>
+
+<section id="s2">
+  <span class="num">01 · The map</span>
+  <h2>Where the piles are</h2>
+  <p class="lede">Arizona has <b>197</b> piles, most of them copper tailings and dumps. <span class="hl-b">Five</span> have a sample of the waste. Nevada has <b>86</b> of 191. The inventory covers 23 states so far; the lighter states are the ones in it. Move across the map to light it.</p>
+  <div class="fig" id="f2"><svg id="map" viewBox="0 0 975 610" role="img" aria-label="Map of 1,498 mine waste piles. Blue dots are the 265 with a sample of the waste."></svg></div>
+  <div class="figbar">
+    <div class="legend" aria-hidden="true">
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--tested)"/></svg>Waste sampled · 265</span>
+      <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="var(--ore)" stroke-width="1.2"/></svg>Only nearby ground sampled · 1,059</span>
+      <span><svg width="14" height="14"><path d="M3 3L11 11M11 3L3 11" stroke="var(--faint)" stroke-width="1.6"/></svg>No sample within 2 km · 174</span>
+      <span>Circle size: pile footprint</span>
+    </div>
+    <button class="replay" data-play="2">Replay</button>
+  </div>
+  <details><summary>Counts by state</summary><div class="tbl"><table id="tbl"><thead><tr><th>State</th><th>Piles</th><th>Waste sampled</th><th>Nearby only</th><th>None within 2 km</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+
+<section id="s3">
+  <span class="num">02 · The shaft</span>
+  <h2>How far away the nearest sample is</h2>
+  <p class="lede">Without a sample of the waste, a pile's chemistry is estimated from rock and soil collected nearby, between 1962 and 2023. Many of those samples predate the pile. This shaft drops each pile to the distance between it and its nearest sample. For half the piles, the nearest sample is more than <span class="hl-a">326 m</span> away.</p>
+  <div class="fig" id="f3"><svg id="shaft" viewBox="0 0 900 660" role="img" aria-label="Histogram drawn as a mine shaft. Distance from each pile to its nearest sample, 0 to 2,000 meters. Median 326 meters. 174 piles have no sample within 2 km."></svg></div>
+  <div class="figbar">
+    <div class="legend" aria-hidden="true">
+      <span><svg width="14" height="10"><rect width="12" height="8" y="1" fill="var(--tested)"/></svg>Pile with a sample of the waste</span>
+      <span><svg width="14" height="10"><rect width="12" height="8" y="1" fill="var(--ore)"/></svg>Other piles</span>
+      <span>Distance is horizontal, drawn here as depth</span>
+    </div>
+    <button class="replay" data-play="3">Replay</button>
+  </div>
+</section>
+
+<section id="s4">
+  <span class="num">03 · The carts</span>
+  <h2>Who lives next to them</h2>
+  <p class="lede">About <b>293,700</b> people live within 3 km of a mapped pile. About <b>271,700</b> of them live near piles that have no sample of the waste in the USGS database. None of the ten sites below has one. Several are Superfund sites, where EPA keeps its own cleanup sampling. That data sits apart from the national minerals data and was not part of this screening.</p>
+  <div class="fig" id="f4"><svg id="carts" role="img" aria-label="Ten sites with the most people within 3 km of a pile, drawn as ore carts. Midvale, Utah, leads with 52,256."></svg></div>
+  <div class="figbar"><span>Each cart's load is the number of people living within 3 km of the site's nearest pile (2020 Census).</span><button class="replay" data-play="4">Replay</button></div>
+</section>
+
+<section id="s5">
+  <span class="num">04 · The core box</span>
+  <h2>What shows up in the waste, and what doesn't</h2>
+  <p class="lede">For each pile, the screening names the five critical minerals most enriched compared with ordinary U.S. soil. Silver, lead, zinc and copper top the list. <span class="hl-a">Lithium</span> appears at 9 piles, all at former lithium mines in North Carolina and South Dakota. Old gold and copper waste is not a lithium story.</p>
+  <div class="fig" id="f5"><svg id="core" role="img" aria-label="Core box. Number of piles where each mineral is among the five most enriched. Silver 414, lead 373, zinc 349, copper 322. Lithium 9."></svg></div>
+  <div class="figbar"><span>Core length: number of piles where the mineral ranks among the five most enriched.</span><button class="replay" data-play="5">Replay</button></div>
+</section>
+
+<section id="s6">
+  <span class="num">How this was made</span>
+  <div class="method">
+    <p>Piles come from the USGS National Mine Waste Inventory v2.0 (October 2026, doi:10.5066/P148EEUA), which lists features of about 2,000 m² or more in 23 states. Sample matches, enrichment and the "waste sampled" flag come from B. K. Danso's Mine Waste Screening Atlas v0.1.0 (doi:10.5281/zenodo.23986699), which links each pile to USGS geochemical samples collected 1962 to 2023 (Granitto and others, doi:10.5066/P1FXE9GK). It has not been peer reviewed.</p>
+    <p>"Waste sampled" means at least one lab sample whose source is recorded as mine dump, tailings, slag or mill material. Sampling by EPA, states or companies outside the USGS database is not counted. Enrichment from nearby samples describes the ground around a pile and is not a measure of what the pile contains.</p>
+    <p>Population counts use 2020 Census block group population centers within 3 km of a pile's center point, so they are approximate. People near more than one pile are counted once in the totals.</p>
+  </div>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+const US = __STATES__;
+const D = __DATA__;
+const SITES = __SITES__;
+const ELEMS = __ELEMS__;
+const fmt = d3.format(",");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+const tip = document.getElementById("tip");
+function showTip(ev, title, sub, rows) {
+  tip.innerHTML = '<div class="t"></div><div class="s"></div><dl></dl>';
+  tip.querySelector(".t").textContent = title;
+  tip.querySelector(".s").textContent = sub;
+  const dl = tip.querySelector("dl");
+  rows.forEach(([k, v]) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); });
+  tip.hidden = false;
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + 250 > innerWidth) x = ev.clientX - 254;
+  if (y + tip.offsetHeight + 8 > innerHeight) y = ev.clientY - tip.offsetHeight - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.hidden = true; }
+
+const Heap = (() => {
+  const cv = document.getElementById("heap"), ctx = cv.getContext("2d");
+  let W, H, grains = [], raf = null;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const order = D.map((r, i) => r[2]);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const shade = order.map(() => 0.55 + rnd() * 0.45);
+  const jit = order.map(() => [rnd() - .5, rnd() - .5, rnd()]);
+  function layout() {
+    const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const N = order.length, B = Math.min(W * 0.94, 980), Ht = H * 0.8;
+    let g = Math.sqrt(B * Ht / 2 / N) * 1.02, pos;
+    for (let k = 0; k < 40; k++) {
+      pos = []; let y = 0;
+      while (pos.length < N && y < Ht) {
+        const rw = B * (1 - y / Ht), n = Math.floor(rw / g);
+        for (let i = 0; i < n && pos.length < N; i++) pos.push([W / 2 - rw / 2 + (i + .5) * rw / n, H - 8 - y - g / 2]);
+        y += g * 0.88;
+      }
+      if (pos.length >= N) break; g *= 0.97;
+    }
+    grains = pos.map((p, i) => ({ x: p[0] + jit[i][0] * g * .3, y: p[1] + jit[i][1] * g * .3, c: order[i], s: shade[i], r: g * .5, sx: W / 2 + (jit[i][2] - .5) * 40 }));
+  }
+  const ROCK = [138, 127, 112], DARK = [70, 64, 56], BLUE = [57, 135, 229];
+  function col(gr, lit) {
+    if (gr.c === 0 && lit) return `rgb(${BLUE.join(",")})`;
+    const b = gr.c === 2 ? DARK : ROCK, s = gr.s;
+    return `rgb(${b[0] * s | 0},${b[1] * s | 0},${b[2] * s | 0})`;
+  }
+  function drawFinal() {
+    ctx.clearRect(0, 0, W, H);
+    for (const g of grains) { ctx.fillStyle = col(g, true); ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 7); ctx.fill(); }
+    glow(1);
+    set(1498, 265);
+  }
+  function glow(a) {
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = .25 * a;
+    for (const g of grains) if (g.c === 0) { ctx.fillStyle = "rgb(57,135,229)"; ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 2.2, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+  const c1 = document.getElementById("c1"), c2 = document.getElementById("c2");
+  function set(a, b) { c1.textContent = fmt(a); c2.textContent = fmt(b); }
+  function play() {
+    cancelAnimationFrame(raf);
+    if (REDUCED) { drawFinal(); return; }
+    const N = grains.length, FALL = 2800, DUR = 650, LAMP0 = FALL + DUR + 200, LAMP = 2400;
+    const t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    function frame(now) {
+      const t = now - t0;
+      ctx.clearRect(0, 0, W, H);
+      let landed = 0, lit = 0;
+      const lx = t < LAMP0 ? -1e9 : -W * .15 + (t - LAMP0) / LAMP * W * 1.3;
+      for (let i = 0; i < N; i++) {
+        const g = grains[i], st = i / N * FALL, k = Math.min(1, Math.max(0, (t - st) / DUR));
+        if (k <= 0) continue;
+        if (k >= 1) landed++;
+        const e = ease(k), x = g.sx + (g.x - g.sx) * e, y = -10 + (g.y + 10) * (k * k * (3 - 2 * k));
+        const on = g.c === 0 && g.x < lx;
+        if (on) lit++;
+        ctx.fillStyle = col(g, on); ctx.beginPath(); ctx.arc(x, y, g.r, 0, 7); ctx.fill();
+      }
+      if (t < FALL) {
+        ctx.fillStyle = "rgba(138,127,112,.35)"; ctx.fillRect(W / 2 - 14, 0, 28, 6);
+      }
+      if (t >= LAMP0 && lx < W * 1.15) {
+        const grd = ctx.createRadialGradient(lx, H * .55, 0, lx, H * .55, H * .55);
+        grd.addColorStop(0, "rgba(227,165,47,.30)"); grd.addColorStop(1, "rgba(227,165,47,0)");
+        ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = grd; ctx.fillRect(lx - H * .6, 0, H * 1.2, H); ctx.restore();
+      }
+      if (t > LAMP0) glow(Math.min(1, (t - LAMP0) / LAMP));
+      set(landed, lit);
+      if (t < LAMP0 + LAMP + 100) raf = requestAnimationFrame(frame); else drawFinal();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  layout(); drawFinal();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { cancelAnimationFrame(raf); layout(); drawFinal(); }, 150); });
+  return { play };
+})();
+
+const MapViz = (() => {
+  const COVERED = new Set(["02","04","06","08","16","17","20","21","26","29","30","32","35","36","37","40","41","46","49","51","53","55","56"]);
+  const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
+  const svg = d3.select("#map");
+  const defs = svg.append("defs");
+  const rg = defs.append("radialGradient").attr("id", "lampg");
+  rg.append("stop").attr("offset", "0").attr("stop-color", css("--lamp")).attr("stop-opacity", .35);
+  rg.append("stop").attr("offset", "1").attr("stop-color", css("--lamp")).attr("stop-opacity", 0);
+  const states = topojson.feature(US, US.objects.states).features;
+  svg.append("g").selectAll("path").data(states).join("path")
+    .attr("class", d => "state" + (COVERED.has(d.id) ? " covered" : "")).attr("d", d3.geoPath());
+  const lamp = svg.append("circle").attr("class", "lampc").attr("r", 120).attr("fill", "url(#lampg)").attr("visibility", "hidden");
+  const pts = [];
+  for (const r of D) { const p = proj([r[0], r[1]]); if (p) pts.push({ x: p[0], y: p[1], c: r[2], rad: 1.8 + Math.sqrt(r[3]) * 3.4, pile: r[4], site: r[5], st: r[6], type: r[7], near: r[8], nw: r[9], pop: r[10] }); }
+  pts.sort((a, b) => b.rad - a.rad);
+  const g = svg.append("g");
+  const rings = g.selectAll(".ring").data(pts.filter(p => p.c === 1)).join("circle").attr("class", "ring").attr("cx", p => p.x).attr("cy", p => p.y).attr("r", p => p.rad);
+  const xs = g.selectAll(".xmark").data(pts.filter(p => p.c === 2)).join("path").attr("class", "xmark")
+    .attr("d", p => `M${p.x-2.6},${p.y-2.6}L${p.x+2.6},${p.y+2.6}M${p.x+2.6},${p.y-2.6}L${p.x-2.6},${p.y+2.6}`);
+  const tested = pts.filter(p => p.c === 0);
+  const pulses = g.append("g");
+  const dots = g.selectAll(".dot").data(tested).join("circle").attr("class", "dot").attr("cx", p => p.x).attr("cy", p => p.y).attr("r", p => Math.max(2.8, p.rad));
+  function callout(site, dx, dy, lines) {
+    const p = pts.find(q => q.site === site && q.c === 0) || pts.find(q => q.site === site); if (!p) return;
+    const a = svg.append("g"), tx = p.x + dx, ty = p.y + dy;
+    a.append("path").attr("class", "lead").attr("d", `M${p.x},${p.y}L${tx},${ty}`);
+    lines.forEach((t, i) => a.append("text").attr("class", "annot" + (i ? " m" : "")).attr("x", tx + 4).attr("y", ty + 4 + i * 15).text(t));
+  }
+  callout("United Verde", 33, 95, ["Jerome and Clarkdale, Ariz.", "One sample of the waste"]);
+  callout("Caselton", 108, -127, ["Caselton, near Pioche, Nev.", "Up to three samples per pile"]);
+  const hov = svg.append("circle").attr("class", "hover").attr("visibility", "hidden");
+  const del = d3.Delaunay.from(pts, p => p.x, p => p.y);
+  const status = ["Sampled", "Nearby only", "None within 2 km"];
+  svg.on("pointermove", ev => {
+    const [mx, my] = d3.pointer(ev);
+    lamp.attr("cx", mx).attr("cy", my).attr("visibility", "visible");
+    const p = pts[del.find(mx, my)];
+    if (Math.hypot(p.x - mx, p.y - my) > 18) { hov.attr("visibility", "hidden"); hideTip(); return; }
+    hov.attr("cx", p.x).attr("cy", p.y).attr("r", Math.max(4, p.rad) + 3).attr("visibility", "visible");
+    showTip(ev, p.pile, `${p.site}, ${p.st} · ${p.type}`, [["Status", status[p.c]], ["Samples of the waste", p.nw],
+      ["Nearest sample", p.near == null ? "over 2 km" : p.near === 0 ? "on the pile" : fmt(Math.round(p.near)) + " m"], ["People within 3 km", fmt(p.pop)]]);
+  }).on("pointerleave", () => { lamp.attr("visibility", "hidden"); hov.attr("visibility", "hidden"); hideTip(); });
+  function play() {
+    if (REDUCED) return;
+    const X = x => x / 975 * 1800;
+    rings.interrupt().attr("r", 0).attr("opacity", 0).transition().delay(p => X(p.x)).duration(500).ease(d3.easeBackOut).attr("r", p => p.rad).attr("opacity", 1);
+    xs.interrupt().attr("opacity", 0).transition().delay(p => X(p.x) + 200).duration(300).attr("opacity", 1);
+    dots.interrupt().attr("r", 0).transition().delay(p => 2100 + X(p.x) * .6).duration(450).ease(d3.easeBackOut.overshoot(3)).attr("r", p => Math.max(2.8, p.rad));
+    pulses.selectAll("*").remove();
+    pulses.selectAll("circle").data(tested).join("circle").attr("class", "pulse").attr("cx", p => p.x).attr("cy", p => p.y).attr("r", 2).attr("opacity", 0)
+      .transition().delay(p => 2100 + X(p.x) * .6).duration(0).attr("opacity", .9)
+      .transition().duration(1100).ease(d3.easeCubicOut).attr("r", 18).attr("opacity", 0).remove();
+  }
+  const byState = d3.rollups(D, v => [v.length, v.filter(r => r[2] === 0).length, v.filter(r => r[2] === 1).length, v.filter(r => r[2] === 2).length], r => r[6]).sort((a, b) => b[1][0] - a[1][0]);
+  d3.select("#tbl tbody").selectAll("tr").data(byState).join("tr").html(([s, v]) => `<td>${s}</td><td>${fmt(v[0])}</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td>`);
+  return { play };
+})();
+
+const Shaft = (() => {
+  const svg = d3.select("#shaft");
+  const SURF = 120, BOT = 560, L = 250, R = 650, BIN = 50, NB = 2000 / BIN;
+  const y = d => SURF + d / 2000 * (BOT - SURF);
+  const strata = svg.append("g");
+  let s = 3; const rr = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 26; i++) {
+    const yy = SURF + 8 + i * 17 + rr() * 6;
+    strata.append("path").attr("d", `M0,${yy} Q120,${yy + rr() * 10 - 5} ${L - 10},${yy + rr() * 8 - 4}`).attr("stroke", css("--strata")).attr("stroke-width", 1).attr("fill", "none").attr("opacity", .6);
+    strata.append("path").attr("d", `M${R + 10},${yy} Q780,${yy + rr() * 10 - 5} 900,${yy + rr() * 8 - 4}`).attr("stroke", css("--strata")).attr("stroke-width", 1).attr("fill", "none").attr("opacity", .6);
+  }
+  svg.append("line").attr("x1", 0).attr("x2", 900).attr("y1", SURF).attr("y2", SURF).attr("stroke", css("--ore")).attr("stroke-width", 2);
+  svg.append("rect").attr("class", "wall").attr("x", L).attr("y", SURF).attr("width", R - L).attr("height", BOT - SURF + 4);
+  const hf = svg.append("g");
+  hf.append("path").attr("class", "frame").attr("d", `M410,${SURF} L440,34 M490,${SURF} L460,34 M440,34 L460,34 M420,80 L480,80`);
+  hf.append("circle").attr("cx", 450).attr("cy", 30).attr("r", 15).attr("class", "frame");
+  hf.append("path").attr("class", "frame").attr("d", "M435,30 L465,30 M450,15 L450,45").attr("stroke-width", 1.5);
+  [0, 500, 1000, 1500, 2000].forEach(d => {
+    svg.append("line").attr("class", "tick").attr("x1", L - 8).attr("x2", L).attr("y1", y(d)).attr("y2", y(d));
+    svg.append("text").attr("class", "mono").attr("x", L - 12).attr("y", y(d) + 4).attr("text-anchor", "end").text(d === 0 ? "0 m" : fmt(d) + " m");
+  });
+  svg.append("text").attr("class", "lab m").attr("x", 20).attr("y", SURF - 12).text("Distance to nearest sample");
+  const sampled = D.filter(r => r[2] !== 2);
+  const bins = d3.range(NB).map(() => []);
+  sampled.forEach(r => bins[Math.min(NB - 1, Math.floor(r[8] / BIN))].push(r[2]));
+  bins.forEach(b => b.sort((a, c) => a - c));
+  const maxN = d3.max(bins, b => b.length), bw = Math.min(7, (R - L - 16) / maxN), bh = (BOT - SURF) / NB - 2;
+  const blocks = [];
+  bins.forEach((b, i) => { const w = b.length * bw, x0 = (L + R) / 2 - w / 2; b.forEach((c, j) => blocks.push({ x: x0 + j * bw, y: SURF + 1 + i * (bh + 2), c, i })); });
+  const blk = svg.append("g").selectAll("rect").data(blocks).join("rect").attr("class", d => "blk" + (d.c === 0 ? " t" : ""))
+    .attr("x", d => d.x).attr("y", d => d.y).attr("width", Math.max(1, bw - .8)).attr("height", bh);
+  svg.append("g").selectAll("rect").data(bins).join("rect").attr("x", L).attr("y", (b, i) => SURF + 1 + i * (bh + 2)).attr("width", R - L).attr("height", bh + 2).attr("fill", "transparent")
+    .on("pointermove", (ev, b) => { const i = bins.indexOf(b); showTip(ev, `${fmt(i * BIN)} to ${fmt((i + 1) * BIN)} m`, "Distance from pile to nearest sample", [["Piles", fmt(b.length)], ["With a sample of the waste", fmt(b.filter(c => c === 0).length)]]); })
+    .on("pointerleave", hideTip);
+  const med = d3.median(sampled, r => r[8]);
+  const mg = svg.append("g");
+  mg.append("line").attr("class", "median").attr("x1", L - 4).attr("x2", R + 30).attr("y1", y(med)).attr("y2", y(med));
+  mg.append("text").attr("class", "lab b").attr("x", R + 36).attr("y", y(med) - 2).text(`Half the piles: ${Math.round(med)} m or more`);
+  mg.append("text").attr("class", "lab m").attr("x", R + 36).attr("y", y(med) + 14).text("from the nearest sample");
+  const inside = sampled.filter(r => r[8] === 0).length;
+  svg.append("text").attr("class", "lab m").attr("x", R + 36).attr("y", SURF + 12).text(`${inside} piles: a sample inside the outline`);
+  const SUMP = BOT + 8;
+  svg.append("rect").attr("x", L).attr("y", SUMP).attr("width", R - L).attr("height", 70).attr("fill", css("--rock-2")).attr("stroke", css("--strata"));
+  svg.append("clipPath").attr("id", "sumpclip").append("rect").attr("x", L + 1).attr("y", SUMP).attr("width", R - L - 2).attr("height", 70);
+  const water = svg.append("g").attr("clip-path", "url(#sumpclip)");
+  const wl = water.append("g");
+  const wave = d3.range(0, 520, 10).map(x => `${x === 0 ? "M" : "L"}${L - 80 + x},${SUMP + 14 + Math.sin(x / 40 * Math.PI) * 3}`).join("") + `L${L + 440},${SUMP + 80} L${L - 80},${SUMP + 80}Z`;
+  const wpath = wl.append("path").attr("class", "waves").attr("d", wave).attr("fill", css("--water")).attr("opacity", .9);
+  svg.append("text").attr("class", "lab b").attr("x", R + 36).attr("y", SUMP + 32).text("174 piles: no sample within 2 km");
+  svg.append("text").attr("class", "lab m").attr("x", R + 36).attr("y", SUMP + 48).text("Nothing to estimate from");
+  const cable = svg.append("line").attr("class", "cable").attr("x1", 450).attr("x2", 450).attr("y1", 30);
+  const cage = svg.append("g");
+  cage.append("rect").attr("class", "cage").attr("x", -16).attr("y", -22).attr("width", 32).attr("height", 22).attr("rx", 2);
+  cage.append("circle").attr("cx", 0).attr("cy", -11).attr("r", 3).attr("fill", css("--lamp"));
+  const readout = svg.append("text").attr("class", "mono f").attr("x", 30).attr("y", 60);
+  function park(d) { const yy = d == null ? SUMP + 20 : y(d); cage.attr("transform", `translate(450,${yy})`); cable.attr("y2", yy - 22); readout.text(d == null ? "" : ""); }
+  park(med);
+  function play() {
+    if (REDUCED) return;
+    blk.interrupt().attr("opacity", 0);
+    wpath.interrupt().attr("transform", "translate(0,60)");
+    const T = 3600;
+    blk.transition().delay(d => d.i / NB * T * .92).duration(250).attr("opacity", 1);
+    cage.interrupt().transition().duration(T).ease(d3.easeSinInOut).attrTween("transform", () => t => `translate(450,${SURF + t * (SUMP + 20 - SURF)})`)
+      .on("end", () => { wpath.transition().duration(1200).ease(d3.easeCubicOut).attr("transform", "translate(0,0)"); cage.transition().delay(400).duration(1400).ease(d3.easeSinInOut).attr("transform", `translate(450,${y(med)})`).tween("cab", () => () => {}); });
+    cable.interrupt().transition().duration(T).ease(d3.easeSinInOut).attrTween("y2", () => t => SURF + t * (SUMP + 20 - SURF) - 22)
+      .on("end", () => cable.transition().delay(400).duration(1400).ease(d3.easeSinInOut).attr("y2", y(med) - 22));
+    readout.interrupt().transition().duration(T).ease(d3.easeSinInOut).tween("text", () => t => { const d = t * (SUMP + 20 - SURF) / (BOT - SURF) * 2000; readout.text(d > 2000 ? "Depth: past 2,000 m" : `Depth: ${fmt(Math.round(d))} m`); })
+      .on("end", () => readout.transition().delay(1800).duration(400).style("opacity", 0).on("end", () => readout.text("").style("opacity", 1)));
+  }
+  return { play };
+})();
+
+const Carts = (() => {
+  const top = SITES.slice(0, 10), RH = 56, X0 = 250, MAXL = 520, H = 30 + top.length * RH;
+  const svg = d3.select("#carts").attr("viewBox", `0 0 900 ${H}`);
+  const len = d3.scaleSqrt().domain([0, d3.max(top, d => d.pop)]).range([0, MAXL]);
+  const L = d => Math.max(46, len(d.pop));
+  const rows = svg.selectAll("g.row").data(top).join("g").attr("class", "row").attr("transform", (d, i) => `translate(0,${20 + i * RH})`);
+  rows.append("text").attr("class", "lab b").attr("x", 0).attr("y", 18).text(d => d.site.length > 30 ? d.site.slice(0, 29) + "…" : d.site);
+  rows.append("text").attr("class", "lab m").attr("x", 0).attr("y", 35).text(d => `${d.st} · ${d.piles} pile${d.piles > 1 ? "s" : ""}, 0 sampled${d.sf === "Yes" ? " · Superfund" : ""}`);
+  rows.append("line").attr("class", "rail").attr("x1", X0 - 10).attr("x2", 900).attr("y1", 44).attr("y2", 44);
+  rows.each(function () { const g = d3.select(this); for (let x = X0; x < 900; x += 22) g.append("line").attr("class", "tie").attr("x1", x).attr("x2", x + 8).attr("y1", 46).attr("y2", 46); });
+  const cart = rows.append("g").attr("class", "cartg");
+  cart.append("path").attr("class", "load").attr("d", d => { const l = L(d); let p = `M${X0 + 6},14`; for (let x = 6; x < l - 6; x += 9) p += ` Q${X0 + x + 4.5},${6 + (x * 7 % 5)} ${X0 + Math.min(l - 6, x + 9)},14`; return p + ` L${X0 + l - 6},16 L${X0 + 6},16Z`; });
+  cart.append("path").attr("class", "cart").attr("d", d => { const l = L(d); return `M${X0},14 L${X0 + l},14 L${X0 + l - 6},34 L${X0 + 6},34Z`; });
+  const wheels = cart.selectAll("g.w").data(d => [{ x: X0 + 13 }, { x: X0 + L(d) - 13 }]).join("g").attr("class", "w").attr("transform", w => `translate(${w.x},37)`);
+  wheels.append("circle").attr("class", "wheel").attr("r", 6.5);
+  const spokes = wheels.append("path").attr("class", "spoke").attr("d", "M-5,0L5,0M0,-5L0,5");
+  rows.append("text").attr("class", "mono f").attr("x", d => X0 + L(d) + 10).attr("y", 29).text(d => fmt(d.pop) + " people");
+  rows.append("rect").attr("x", 0).attr("y", 0).attr("width", 900).attr("height", RH - 4).attr("fill", "transparent")
+    .on("pointermove", (ev, d) => showTip(ev, d.site, `${d.st}${d.sf === "Yes" ? " · Superfund site" : ""}`, [["People within 3 km", fmt(d.pop)], ["Piles at site", d.piles], ["Piles with a sample of the waste", 0]]))
+    .on("pointerleave", hideTip);
+  function play() {
+    if (REDUCED) return;
+    cart.interrupt().attr("transform", d => `translate(${-(L(d) + X0 + 20)},0)`).transition().delay((d, i) => i * 140).duration(1500).ease(d3.easeCubicOut).attr("transform", "translate(0,0)");
+    spokes.interrupt().transition().delay(function () { const i = top.indexOf(d3.select(this.parentNode.parentNode).datum()); return i * 140; }).duration(1500).ease(d3.easeCubicOut)
+      .attrTween("transform", function () { const d = d3.select(this.parentNode.parentNode).datum(); const dist = L(d) + X0 + 20; return t => `rotate(${t * dist / 6.5 * 57.3})`; });
+    rows.selectAll("text.mono").interrupt().attr("opacity", 0).transition().delay((d) => top.indexOf(d) * 140 + 1300).duration(400).attr("opacity", 1);
+  }
+  return { play };
+})();
+
+const Core = (() => {
+  const main = ELEMS.slice(0, 12), li = ELEMS.find(e => e.s === "Li");
+  const RH = 34, X0 = 190, MAXL = 600, top0 = 30;
+  const H = top0 + main.length * RH + 30 + RH + 50;
+  const svg = d3.select("#core").attr("viewBox", `0 0 900 ${H}`);
+  const defs = svg.append("defs");
+  const gr = defs.append("linearGradient").attr("id", "cyl").attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", 1);
+  [["0", "#cfc4b2"], [".35", "#9b907f"], ["1", "#4d463d"]].forEach(([o, c]) => gr.append("stop").attr("offset", o).attr("stop-color", c));
+  const grl = defs.append("linearGradient").attr("id", "cylLi").attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", 1);
+  [["0", "#f6d38a"], [".35", "#e3a52f"], ["1", "#7d5410"]].forEach(([o, c]) => grl.append("stop").attr("offset", o).attr("stop-color", c));
+  const pat = defs.append("pattern").attr("id", "band").attr("width", 14).attr("height", 22).attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(12)");
+  pat.append("rect").attr("width", 2).attr("height", 22).attr("fill", "rgba(20,18,15,.35)");
+  svg.append("rect").attr("class", "box").attr("x", X0 - 14).attr("y", top0 - 12).attr("width", 900 - X0 + 4).attr("height", main.length * RH + 16).attr("rx", 4);
+  svg.append("rect").attr("class", "box").attr("x", X0 - 14).attr("y", top0 + main.length * RH + 30 - 12).attr("width", 900 - X0 + 4).attr("height", RH + 16).attr("rx", 4);
+  const len = d3.scaleLinear().domain([0, main[0].n]).range([0, MAXL]);
+  const all = main.map((e, i) => ({ ...e, y: top0 + i * RH, li: false })).concat([{ ...li, y: top0 + main.length * RH + 30, li: true }]);
+  const rows = svg.selectAll("g.cr").data(all).join("g").attr("class", d => "cr" + (d.li ? " core-li" : "")).attr("transform", d => `translate(0,${d.y})`);
+  rows.append("text").attr("class", "lab b").attr("x", X0 - 26).attr("y", 18).attr("text-anchor", "end").attr("fill", d => d.li ? css("--lamp") : null).style("fill", d => d.li ? "var(--lamp)" : null).text(d => d.name);
+  rows.append("text").attr("class", "mono").attr("x", 8).attr("y", 18).text(d => d.s);
+  rows.append("rect").attr("class", "tray").attr("x", X0 - 4).attr("y", 2).attr("width", MAXL + 90).attr("height", RH - 6).attr("rx", 3);
+  const cores = rows.append("g");
+  cores.append("rect").attr("x", X0).attr("y", 6).attr("height", RH - 14).attr("rx", (RH - 14) / 2).attr("fill", d => d.li ? "url(#cylLi)" : "url(#cyl)").attr("width", d => Math.max(RH - 14, len(d.n))).attr("class", "cbody");
+  cores.append("rect").attr("x", X0).attr("y", 6).attr("height", RH - 14).attr("rx", (RH - 14) / 2).attr("fill", "url(#band)").attr("width", d => Math.max(RH - 14, len(d.n))).attr("class", "cband");
+  const bits = rows.append("path").attr("class", "bit").attr("d", `M0,6 L10,${(RH - 8) / 2 + 3} L0,${RH - 8}Z`).attr("opacity", 0);
+  rows.append("text").attr("class", "mono f").attr("x", d => X0 + Math.max(RH - 14, len(d.n)) + 10).attr("y", 18).text(d => fmt(d.n) + " piles");
+  svg.append("text").attr("class", "lab m").attr("x", X0 - 14).attr("y", top0 + main.length * RH + 14).text("Twelve most common");
+  svg.append("text").attr("class", "lab").attr("x", X0 - 14).attr("y", H - 14).style("fill", "var(--lamp)").text("All 9 at former lithium mines: Kings Mountain and Bessemer City, N.C., and Volney, S.D.");
+  rows.append("rect").attr("x", 0).attr("y", 0).attr("width", 900).attr("height", RH).attr("fill", "transparent")
+    .on("pointermove", (ev, d) => showTip(ev, `${d.name} (${d.s})`, "Among a pile's five most enriched critical minerals", [["Piles", fmt(d.n)], ["Share of 1,324 sampled piles", Math.round(d.n / 1324 * 1000) / 10 + "%"]]))
+    .on("pointerleave", hideTip);
+  function play() {
+    if (REDUCED) return;
+    const D0 = 1300;
+    rows.each(function (d, i) {
+      const g = d3.select(this), w = Math.max(RH - 14, len(d.n)), delay = i * 110 + (d.li ? 500 : 0), dur = d.li ? 600 : D0;
+      g.selectAll(".cbody,.cband").interrupt().attr("width", 0).transition().delay(delay).duration(dur).ease(d3.easeCubicOut).attr("width", w);
+      g.select(".bit").interrupt().attr("opacity", 1).attr("transform", `translate(${X0},0)`).transition().delay(delay).duration(dur).ease(d3.easeCubicOut).attr("transform", `translate(${X0 + w},0)`).transition().duration(250).attr("opacity", 0);
+      g.select("text.mono.f").interrupt().attr("opacity", 0).transition().delay(delay + dur - 200).duration(300).attr("opacity", 1);
+    });
+  }
+  return { play };
+})();
+
+const PLAYERS = { 1: Heap.play, 2: MapViz.play, 3: Shaft.play, 4: Carts.play, 5: Core.play };
+const seen = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const k = e.target.dataset.k;
+  if (e.isIntersecting && !seen.has(k)) { seen.add(k); PLAYERS[k](); }
+}), { threshold: 0.35 });
+["f1", "f2", "f3", "f4", "f5"].forEach((id, i) => { const el = document.getElementById(id); el.dataset.k = i + 1; io.observe(el); });
+document.querySelectorAll("button.replay").forEach(b => b.addEventListener("click", () => PLAYERS[b.dataset.play]()));
+</script>
+
+</body>
+</html>

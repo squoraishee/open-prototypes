@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helium-3 Goes East</title>
+<meta name="description" content="Quantum computers need helium-3 to get cold. Since 2022, Russia's exports of the rare gas have shifted almost entirely to China, which is now the world's biggest importer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f5f2; --card: #ffffff; --ink: #16181d; --ink-2: #444a57; --ink-3: #7a8091; --rule: #dcdad4;
+  --cn: #d4572a; --rest: #3b6fb6; --none: #d9d7d1;
+  --display: "Instrument Serif", Georgia, serif; --body: "Public Sans", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0f15; --card: #131720; --ink: #eef0f5; --ink-2: #b7bdca; --ink-3: #737b8e; --rule: #252b38;
+    --cn: #e76624; --rest: #5b8fe0; --none: #2a303d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0f15; --card: #131720; --ink: #eef0f5; --ink-2: #b7bdca; --ink-3: #737b8e; --rule: #252b38;
+  --cn: #e76624; --rest: #5b8fe0; --none: #2a303d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+main { max-width: 760px; margin: 0 auto; padding: 64px 20px 96px; }
+.wide { max-width: 900px; margin-left: auto; margin-right: auto; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(54px, 9vw, 104px); line-height: .98; margin: 0 0 22px; letter-spacing: -.01em; }
+h1 i { color: var(--cn); }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.05; margin: 72px 0 14px; text-wrap: balance; }
+p { margin: 0 0 16px; color: var(--ink-2); text-wrap: pretty; }
+p b { color: var(--ink); }
+a { color: var(--rest); }
+.lede { font-size: 21px; color: var(--ink); }
+.byline { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); margin-bottom: 40px; }
+figure { margin: 28px 0 8px; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 20px 14px; position: relative; }
+figcaption { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 10px; line-height: 1.6; }
+.fig-title { font-weight: 700; font-size: 16px; color: var(--ink); margin: 0 0 4px; }
+.fig-sub { font-size: 14px; color: var(--ink-3); margin: 0 0 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin: 0 0 12px; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.sw { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--mono); font-size: 11px; fill: var(--ink-3); }
+svg .lab { fill: var(--ink-2); }
+svg .big { font-family: var(--body); font-weight: 700; font-size: 14px; fill: var(--ink); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 24px 0; }
+.tile { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
+.tile .num { font-family: var(--display); font-size: 44px; line-height: 1; color: var(--ink); }
+.tile p { font-size: 14.5px; margin: 8px 0 0; }
+.tip { position: absolute; pointer-events: none; z-index: 5; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 7px 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); white-space: nowrap; opacity: 0; transition: opacity .1s; }
+.tip.on { opacity: 1; }
+table.data { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+table.data th, table.data td { padding: 7px 10px 7px 0; text-align: right; border-bottom: 1px solid var(--rule); }
+table.data th { color: var(--ink-3); font-weight: 400; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+details { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+details table { border-collapse: collapse; margin-top: 8px; }
+details td, details th { padding: 3px 12px 3px 0; text-align: right; border-bottom: 1px solid var(--rule); }
+details th:first-child, details td:first-child { text-align: left; }
+.method { font-size: 15.5px; }
+.method p { margin-bottom: 12px; }
+.theme { position: fixed; top: 14px; right: 14px; font-family: var(--mono); font-size: 12px; background: var(--card); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+@media (max-width: 680px) { .tiles { grid-template-columns: 1fr; } table.data { font-size: 11.5px; } }
+</style>
+</head>
+<body>
+<button class="theme" id="theme" aria-label="Toggle light and dark theme">Theme</button>
+<main>
+  <p class="kicker">Quantum computing · trade data · December 2026</p>
+  <h1>Helium-3 goes <i>east</i></h1>
+  <p class="lede">Superconducting quantum computers, the kind Google, IBM and China's top labs build, can't run without helium-3, a rare gas that comes mostly from aging nuclear weapons. In 2022, Western labs and companies bought most of the helium-3 Russia sold abroad. By 2025, China was buying 98 percent of it.</p>
+  <p class="byline">Shafik Quoraishee · data from UN Comtrade, pulled December 2, 2026</p>
+
+  <p>The quantum computers built by Google, IBM and China's Zuchongzhi team sit inside dilution refrigerators. These machines chill chips to a few thousandths of a degree above absolute zero, and they do it by circulating a mix of ordinary helium and helium-3. Nobody mines helium-3 in useful amounts. Nearly all of it comes from tritium, the radioactive hydrogen used in nuclear warheads and made in some power reactors. As the tritium decays, it turns into helium-3, which gets collected and sold.</p>
+  <p>Only a few places do this at scale: the United States, Canada and Russia. In 2022 the world's trade statistics started giving helium-3 its own customs code, so for the first time you can follow where it goes. I pulled every country's reported imports and exports from the UN's trade database for 2022 through 2025.</p>
+
+  <h2>Russia found a new customer</h2>
+  <figure class="wide" aria-labelledby="ru-title">
+    <p class="fig-title" id="ru-title">Who bought Russia's helium-3</p>
+    <p class="fig-sub">Imports from Russia reported by each buying country, millions of US dollars</p>
+    <ul class="legend"><li><span class="sw" style="background:var(--cn)"></span>China</li><li><span class="sw" style="background:var(--rest)"></span>All other buyers</li></ul>
+    <div id="russia"></div>
+    <figcaption>Russia stopped publishing its own trade data after 2021, so these are the buyers' customs records. 2022 includes January and February, before the invasion of Ukraine.</figcaption>
+    <details><summary>Show the numbers</summary><div id="rtable"></div></details>
+  </figure>
+  <p>In 2022, France, Finland and the United States together bought about $13 million of Russian helium-3, and China bought less than $1 million. France is home to Air Liquide, a big industrial gas supplier. Finland is home to Bluefors, the largest maker of dilution refrigerators in the world. Within two years, those Western purchases had nearly stopped. By 2025, China was spending about 19 times what it spent in 2022.</p>
+  <p>Russia's total sales didn't shrink. They went from about $14 million in 2022 to about $18 million in 2025. The same gas just found a different buyer. In April 2026, Rosatom, Russia's state nuclear company, <a href="https://www1.ru/en/news/2026/04/22/rosatom-narashchivaet-eksport-redkikh-izotopov-dlia-chipov-v-kitai-kremnii-78-germanii-72-i-gelii-3-otpraviatsia-v-podnebesnuiu.html">announced new contracts</a> to supply China with helium-3 and other rare isotopes. It gave no amounts.</p>
+
+  <h2>China is now the biggest importer</h2>
+  <figure aria-labelledby="imp-title">
+    <p class="fig-title" id="imp-title">Largest helium-3 importers, 2025</p>
+    <p class="fig-sub">Total imports from all countries, millions of US dollars</p>
+    <div id="importers"></div>
+    <figcaption>The United States makes its own helium-3 at the Savannah River Site, so imports understate how much it uses. China has no known production of its own.</figcaption>
+  </figure>
+  <p>In 2025, China imported about $17.6 million of helium-3, almost all of it from Russia. That was more than France and the United States, the next two biggest importers.</p>
+  <p>China's customs records also list the weight, which makes it possible to estimate the volume. Helium-3 is sold by the liter of gas. In China's records the price works out to a steady $2,100 to $2,400 per liter from year to year. At that price, China took in roughly 8,000 liters in 2025. For comparison, a 2011 federal estimate put the US government's own yearly output from its tritium stockpile at 8,000 to 10,000 liters.</p>
+  <figure aria-labelledby="cn-title">
+    <p class="fig-title" id="cn-title">China's helium-3 imports, estimated in liters</p>
+    <div style="overflow-x:auto"><table class="data">
+      <tr><th>Year</th><th>Value</th><th>Weight reported</th><th>Price per liter</th><th>About</th></tr>
+      <tr><td>2022</td><td>$0.97M</td><td>54 g</td><td>$2,400</td><td>400 L</td></tr>
+      <tr><td>2023</td><td>$8.80M</td><td>567 g</td><td>$2,090</td><td>4,200 L</td></tr>
+      <tr><td>2024</td><td>$15.21M</td><td>935 g</td><td>$2,190</td><td>7,000 L</td></tr>
+      <tr><td>2025</td><td>$17.56M</td><td>1,082*</td><td>$2,180</td><td>8,000 L</td></tr>
+    </table></div>
+    <figcaption>One liter of helium-3 gas weighs about 0.135 grams. *China reported 1,082 in 2025 under a unit labeled kilograms, which would be impossible for the world's supply. The number fits grams, so I treat it as grams. That gives a price in line with earlier years.</figcaption>
+  </figure>
+
+  <div class="tiles">
+    <div class="tile"><div class="num">6% → 98%</div><p>China's share of Russia's helium-3 sales, 2022 versus 2025.</p></div>
+    <div class="tile"><div class="num">$13.5M → $0.4M</div><p>Russian helium-3 bought by every other country combined, 2022 versus 2025.</p></div>
+    <div class="tile"><div class="num">~8,000 L</div><p>China's estimated 2025 imports, about what the US government's stockpile was expected to yield in a year.</p></div>
+  </div>
+
+  <h2>Why it matters</h2>
+  <p>In September 2024, the US Commerce Department put export controls on <a href="https://www.federalregister.gov/documents/2024/09/06/2024-19633/commerce-control-list-additions-and-revisions-implementation-of-controls-on-advanced-technologies">advanced cryogenic cooling systems</a> and other quantum computing parts. China's own industry was already working on dilution refrigerators. Xinhua reported in November 2025 that China had more than ten domestic makers. A fridge is useless without the gas, though, and the West's helium-3 comes from American and Canadian reactors and weapons programs. Russia's supply fills that gap.</p>
+  <p>The West made the switch too. Finland bought about $4.8 million of Russian helium-3 in 2022 and none in 2024 or 2025. It now buys from Canada, where Ontario's nuclear plants produce tritium. Canada's helium-3 exports went from about $10 million in 2022 to $21 million in 2024. The trade has split into two blocs, each drawing on a different country's nuclear industry.</p>
+  <p>Helium-3 has other uses. It goes into neutron detectors for spotting smuggled nuclear material, into medical lung imaging, and into some fusion experiments. The trade records don't say what China uses it for. But quantum computing is one of the main new sources of demand, and China has spent heavily on superconducting quantum machines that need dilution refrigerators.</p>
+
+  <h2>What this doesn't show</h2>
+  <p>These are customs declarations, and they have gaps. Russia doesn't publish its side. The helium-3 code only exists from 2022, so there's no clean record from before the war. A few countries report weights that make no sense, and some shipments of ordinary helium may be filed under the wrong code. China's figures look consistent: the price per liter barely moves from year to year, which would be unlikely if ordinary helium were mixed in. Shipments routed through other countries, or sent under other codes, wouldn't show up at all.</p>
+
+  <h2>How I did this</h2>
+  <div class="method">
+    <p><b>Data.</b> I downloaded every annual record for HS code 2845.40 (helium-3) from the <a href="https://comtradeplus.un.org/">UN Comtrade</a> database for 2022 to 2025, covering both imports and exports for every country that reported. Values are in US dollars as each country declared them. The full table is in <a href="data/comtrade-hs284540-2022-2025.csv">comtrade-hs284540-2022-2025.csv</a>, and <a href="data/imports_from_russia.csv">imports_from_russia.csv</a> lists each country's purchases from Russia.</p>
+    <p><b>Volumes.</b> To convert weight to liters, I used the density of helium-3 gas at standard conditions, about 0.135 grams per liter. I only estimated volumes for China, because its weights and values line up year after year.</p>
+    <p><b>Context.</b> The US supply figure comes from a 2011 <a href="https://www.gao.gov/assets/gao-11-472.pdf">Government Accountability Office report</a> and the US <a href="https://www.isotopes.gov/Supply-and-Demand-of-Helium-3">DOE Isotope Program</a>. Zack Savitsky has written about the hunt for helium-3 alternatives in <i>Science</i>.</p>
+  </div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const RUSSIA = [
+  { y: 2022, cn: 0.92, rest: 13.55, top: "France $5.34M · Finland $4.79M · US $3.10M" },
+  { y: 2023, cn: 8.74, rest: 2.22, top: "France $0.87M · US $0.79M · Finland $0.40M" },
+  { y: 2024, cn: 14.94, rest: 1.06, top: "US $1.02M · others under $0.1M" },
+  { y: 2025, cn: 17.43, rest: 0.40, top: "Canada, Germany, Japan, US: each about $0.1M or less" }
+];
+const IMPORTERS = [["China", 17.56], ["France", 9.12], ["United States", 8.24], ["Finland", 4.65], ["United Kingdom", 1.27], ["Germany", 0.83]];
+const tip = document.getElementById("tip");
+function showTip(html, x, y) {
+  tip.innerHTML = html; tip.classList.add("on");
+  const w = tip.offsetWidth;
+  const left = x + 14 + w > window.innerWidth ? x - w - 14 : x + 14;
+  tip.style.left = (left + window.scrollX) + "px";
+  tip.style.top = (y + window.scrollY - tip.offsetHeight - 10) + "px";
+}
+function hideTip() { tip.classList.remove("on"); }
+const bind = host => host.querySelectorAll("[data-t]").forEach(p => {
+  p.addEventListener("pointermove", e => showTip(p.dataset.t, e.clientX, e.clientY));
+  p.addEventListener("pointerleave", hideTip);
+});
+const fmt = v => "$" + v.toFixed(2) + "M";
+
+(function () {
+  const W = 800, H = 330, L = 44, R = 20, T = 20, B = 34, ymax = 20;
+  const bw = 96, step = (W - L - R) / RUSSIA.length;
+  const y = v => T + (H - T - B) * (1 - v / ymax);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Russian helium-3 bought by China rose from 0.92 million dollars in 2022 to 17.43 million in 2025, while purchases by all other countries fell from 13.55 million to 0.40 million.">`;
+  for (let v = 0; v <= ymax; v += 5) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">$${v}M</text>`;
+  RUSSIA.forEach((d, i) => {
+    const cx = L + step * i + step / 2, x0 = cx - bw / 2;
+    const yc = y(d.cn), yr = y(d.cn + d.rest);
+    const tot = d.cn + d.rest, pct = Math.round(100 * d.cn / tot);
+    const t = `<b>${d.y}</b><br>China: ${fmt(d.cn)} (${pct}%)<br>Everyone else: ${fmt(d.rest)}<br>${d.top}`;
+    s += `<rect x="${x0}" y="${yc}" width="${bw}" height="${y(0) - yc}" fill="var(--cn)" data-t="${t}"/>`;
+    if (d.rest > 0.05) {
+      const h = Math.max(2, yc - yr - 2);
+      s += `<path d="M${x0},${yc - 2} V${yc - 2 - h + 4} a4,4 0 0 1 4,-4 H${x0 + bw - 4} a4,4 0 0 1 4,4 V${yc - 2} Z" fill="var(--rest)" data-t="${t}"/>`;
+    }
+    s += `<text class="big" x="${cx}" y="${yr - 10}" text-anchor="middle">$${tot.toFixed(1)}M</text>`;
+    s += `<text class="lab" x="${cx}" y="${H - 12}" text-anchor="middle" style="font-size:12.5px">${d.y}</text>`;
+  });
+  s += `</svg>`;
+  const host = document.getElementById("russia"); host.innerHTML = s; bind(host);
+  let tb = "<table><tr><th>Year</th><th>China</th><th>Others</th><th>China share</th></tr>";
+  RUSSIA.forEach(d => tb += `<tr><td>${d.y}</td><td>${fmt(d.cn)}</td><td>${fmt(d.rest)}</td><td>${Math.round(100 * d.cn / (d.cn + d.rest))}%</td></tr>`);
+  document.getElementById("rtable").innerHTML = tb + "</table>";
+})();
+
+(function () {
+  const W = 680, rowH = 38, L = 150, R = 70, H = IMPORTERS.length * rowH + 6, max = 18;
+  const x = v => L + (W - L - R) * v / max;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2025 helium-3 imports: China 17.56 million dollars, France 9.12, United States 8.24, Finland 4.65, United Kingdom 1.27, Germany 0.83.">`;
+  IMPORTERS.forEach(([lab, v], i) => {
+    const yy = i * rowH + 6, h = 22, xe = x(v);
+    s += `<text class="lab" x="${L - 12}" y="${yy + h / 2 + 4}" text-anchor="end" style="font-size:12.5px">${lab}</text>`;
+    s += `<path d="M${L},${yy} H${xe - 4} a4,4 0 0 1 4,4 V${yy + h - 4} a4,4 0 0 1 -4,4 H${L} Z" fill="${i === 0 ? "var(--cn)" : "var(--rest)"}" data-t="${lab}: ${fmt(v)} in 2025"/>`;
+    s += `<text class="big" x="${xe + 10}" y="${yy + h / 2 + 5}">${fmt(v).replace(".00", "")}</text>`;
+  });
+  s += `<line x1="${L}" x2="${L}" y1="2" y2="${H - 2}" stroke="var(--rule)"/></svg>`;
+  const host = document.getElementById("importers"); host.innerHTML = s; bind(host);
+})();
+
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement, cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  root.dataset.theme = cur === "dark" ? "light" : "dark";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,858 @@
+year,reporter,flow,partner,value_usd,net_weight_as_reported,quantity_as_reported
+2022,Australia,import,World,139560,2.455,2.455
+2022,Australia,import,France,41961,1.455,1.455
+2022,Australia,import,USA,97599,1.0,1.0
+2022,Austria,import,World,117,8.0,8.0
+2022,Austria,import,Germany,117,8.0,8.0
+2022,Bermuda,import,World,8230,1755.0,1755.0
+2022,Bermuda,import,USA,8230,1755.0,1755.0
+2022,Australia,export,World,35661,943.6,943.6
+2022,Australia,export,New Zealand,26595,930.0,930.0
+2022,Australia,export,Timor-Leste,9066,13.6,13.6
+2022,Belgium,export,World,1432,690.35,690.35
+2022,Belgium,export,France,1432,690.35,690.35
+2022,Canada,import,World,252577,35.001,35.001
+2022,Canada,import,Canada,223769,31.0,31.0
+2022,Canada,import,Colombia,11,0.001,0.001
+2022,Canada,import,USA,28797,4.0,4.0
+2022,China,import,World,965004,0.054,0.054
+2022,China,import,France,42084,0.002,0.002
+2022,China,import,Russian Federation,922920,0.052,0.052
+2022,Croatia,import,World,51433,3.25,3.25
+2022,Croatia,import,France,51433,3.25,3.25
+2022,Canada,export,World,10106563,52.0,52.0
+2022,Canada,export,France,10106563,52.0,52.0
+2022,Estonia,import,World,3786,100.0,100.0
+2022,Estonia,import,Finland,3786,100.0,100.0
+2022,Fiji,import,World,945,,0.0
+2022,Fiji,import,Australia,945,,0.0
+2022,Finland,import,World,11459074,,0.0
+2022,Finland,import,Canada,2509279,,0.0
+2022,Finland,import,France,726661,,0.0
+2022,Finland,import,Russian Federation,4792641,,0.0
+2022,Finland,import,USA,3430492,30.0,30.0
+2022,France,import,World,16034504,23104.653,23104.653
+2022,France,import,Canada,10253638,290.958,290.958
+2022,France,import,Poland,13713,100.0,100.0
+2022,France,import,Russian Federation,5343964,142.696,142.696
+2022,France,import,Spain,148,25.0,25.0
+2022,France,import,Switzerland,376445,22540.0,22540.0
+2022,France,import,USA,46597,6.0,6.0
+2022,France,export,World,13125987,,0.0
+2022,France,export,Australia,41143,2.0,2.0
+2022,France,export,Austria,30655,,0.0
+2022,France,export,Canada,305833,10.077,10.077
+2022,France,export,China,68586,29.0,29.0
+2022,France,export,Croatia,25466,1.46,1.46
+2022,France,export,Benin,1000,50.0,50.0
+2022,France,export,Finland,3065328,,0.0
+2022,France,export,Germany,291149,,0.0
+2022,France,export,Ireland,25493,1.0,1.0
+2022,France,export,Italy,17736,,0.0
+2022,France,export,Japan,166390,14.0,14.0
+2022,France,export,Rep. of Korea,90529,3.621,3.621
+2022,France,export,"Other Asia, nes",18485,4.0,4.0
+2022,France,export,Netherlands,17736,2.0,2.0
+2022,France,export,Saudi Arabia,51859,,0.0
+2022,France,export,India,12812,1.0,1.0
+2022,France,export,Singapore,2972,2.0,2.0
+2022,France,export,Slovenia,30649,,0.0
+2022,France,export,Sweden,9657,,0.0
+2022,France,export,Switzerland,52217,430.0,430.0
+2022,France,export,United Kingdom,200323,14.699,14.699
+2022,France,export,USA,8599968,,0.0
+2022,Germany,import,World,207982,,0.0
+2022,Germany,import,France,11489,5.0,5.0
+2022,Germany,import,Russian Federation,89738,,0.0
+2022,Germany,import,United Kingdom,70,1.0,1.0
+2022,Germany,import,USA,106685,,0.0
+2022,Indonesia,import,World,1354228,15458.625,0.0
+2022,Indonesia,import,Canada,1262,3.0,3.0
+2022,Indonesia,import,China,1352131,15446.0,15446.0
+2022,Indonesia,import,Germany,167,2.0,2.0
+2022,Indonesia,import,Singapore,668,7.625,0.0
+2022,Italy,import,World,47471,,0.0
+2022,Italy,import,USA,47471,,0.0
+2022,Jamaica,import,World,6198,,0.0
+2022,Jamaica,import,USA,6198,,0.0
+2022,Japan,import,World,62784,1.675,1.675
+2022,Japan,import,France,54290,1.448,1.448
+2022,Japan,import,Russian Federation,8494,0.227,0.227
+2022,Rep. of Korea,import,World,96512,3.502,3.502
+2022,Rep. of Korea,import,Canada,26735,1.14,1.14
+2022,Rep. of Korea,import,Russian Federation,55169,0.662,0.662
+2022,Rep. of Korea,import,USA,14608,1.7,1.7
+2022,Malaysia,import,World,11995,500.0,500.0
+2022,Malaysia,import,Singapore,11995,500.0,500.0
+2022,Indonesia,export,World,26894,12561.0,12561.0
+2022,Indonesia,export,Thailand,26894,12561.0,12561.0
+2022,Malaysia,export,World,84823,14633.3,14633.3
+2022,Malaysia,export,Japan,84823,14633.3,14633.3
+2022,Morocco,import,World,10,6.0,6.0
+2022,Morocco,import,Italy,10,6.0,6.0
+2022,Netherlands,import,World,592862,52.852,52.852
+2022,Netherlands,import,Austria,219,0.02,0.02
+2022,Netherlands,import,Belgium,214,0.019,0.019
+2022,Netherlands,import,Bulgaria,65,0.006,0.006
+2022,Netherlands,import,Croatia,11,0.001,0.001
+2022,Netherlands,import,Czechia,386,0.034,0.034
+2022,Netherlands,import,Denmark,1015,0.09,0.09
+2022,Netherlands,import,Estonia,70,0.006,0.006
+2022,Netherlands,import,Finland,153,0.014,0.014
+2022,Netherlands,import,France,29909,3.0,3.0
+2022,Netherlands,import,Germany,691,19.0,19.0
+2022,Netherlands,import,Greece,706,0.063,0.063
+2022,Netherlands,import,Hungary,293,0.026,0.026
+2022,Netherlands,import,Ireland,224,0.02,0.02
+2022,Netherlands,import,Italy,1838,0.164,0.164
+2022,Netherlands,import,Latvia,510,0.045,0.045
+2022,Netherlands,import,Lithuania,237,0.021,0.021
+2022,Netherlands,import,Luxembourg,105,0.009,0.009
+2022,Netherlands,import,Poland,1051,0.094,0.094
+2022,Netherlands,import,Portugal,277,0.025,0.025
+2022,Netherlands,import,Romania,667,0.059,0.059
+2022,Netherlands,import,Slovakia,20,0.002,0.002
+2022,Netherlands,import,Slovenia,723,0.064,0.064
+2022,Netherlands,import,Spain,361,0.032,0.032
+2022,Netherlands,import,Sweden,332,0.03,0.03
+2022,Netherlands,import,United Kingdom,77,0.007,0.007
+2022,Netherlands,import,USA,552710,30.0,30.0
+2022,Poland,import,World,137943,20733.0,20733.0
+2022,Poland,import,Germany,137943,20733.0,20733.0
+2022,Romania,import,World,69159,412.112,412.112
+2022,Romania,import,France,181,1.081,1.081
+2022,Romania,import,Germany,5,0.031,0.031
+2022,Romania,import,Hungary,5612,36.0,36.0
+2022,Romania,import,Netherlands,22799,125.0,125.0
+2022,Romania,import,Poland,40561,250.0,250.0
+2022,Morocco,export,World,10,2.0,2.0
+2022,Morocco,export,Italy,10,2.0,2.0
+2022,Netherlands,export,World,20640,2.0,2.0
+2022,Netherlands,export,Israel,20640,2.0,2.0
+2022,Singapore,import,World,705176,,0.0
+2022,Singapore,import,China,78,32.0,32.0
+2022,Singapore,import,Indonesia,319,,0.0
+2022,Singapore,import,Rep. of Korea,1374,22.0,22.0
+2022,Singapore,import,"Other Asia, nes",8,0.2,0.2
+2022,Singapore,import,Qatar,703396,26447.0,26447.0
+2022,Slovakia,import,World,110276,15290.0,15290.0
+2022,Slovakia,import,Germany,110276,15290.0,15290.0
+2022,Slovenia,import,World,31567,0.001,0.001
+2022,Slovenia,import,Russian Federation,31567,0.001,0.001
+2022,South Africa,import,World,75690,42.92,42.92
+2022,South Africa,import,Canada,489,0.37,0.37
+2022,South Africa,import,France,17897,38.0,38.0
+2022,South Africa,import,USA,57304,4.55,4.55
+2022,Singapore,export,World,861091,70836.1,70836.1
+2022,Singapore,export,Indonesia,34532,20284.0,20284.0
+2022,Singapore,export,Japan,112945,24000.0,24000.0
+2022,Singapore,export,Malaysia,708639,26527.1,26527.1
+2022,Singapore,export,Thailand,4976,25.0,25.0
+2022,Slovakia,export,World,124466,18002.0,18002.0
+2022,Slovakia,export,Poland,124466,18002.0,18002.0
+2022,South Africa,export,World,18,10.0,10.0
+2022,South Africa,export,Eswatini,18,10.0,10.0
+2022,Spain,import,World,18299,,0.0
+2022,Spain,import,France,18299,,0.0
+2022,Spain,export,World,13515,16.5,16.5
+2022,Spain,export,France,516,1.0,1.0
+2022,Spain,export,Portugal,1421,7.5,7.5
+2022,Spain,export,United Kingdom,11578,8.0,8.0
+2022,Eswatini,import,World,18,10.0,10.0
+2022,Eswatini,import,South Africa,18,10.0,10.0
+2022,Sweden,import,World,9986,,0.0
+2022,Sweden,import,France,9689,,0.0
+2022,Sweden,import,Netherlands,297,,0.0
+2022,Switzerland,import,World,86430,3.0,3.0
+2022,Switzerland,import,Russian Federation,47822,2.0,2.0
+2022,Switzerland,import,USA,38608,1.0,1.0
+2022,United Kingdom,import,World,1290017,60.055,60.055
+2022,United Kingdom,import,Canada,68179,15.0,15.0
+2022,United Kingdom,import,France,66209,2.0,2.0
+2022,United Kingdom,import,Russian Federation,74174,6.0,6.0
+2022,United Kingdom,import,USA,1081455,37.055,37.055
+2022,USA,import,World,7240653,636.0,636.0
+2022,USA,import,Canada,3666665,85.0,85.0
+2022,USA,import,France,386362,12.0,12.0
+2022,USA,import,Japan,3362,27.0,27.0
+2022,USA,import,Russian Federation,3104587,505.0,505.0
+2022,USA,import,United Kingdom,79677,7.0,7.0
+2022,Türkiye,export,World,4160,270.0,270.0
+2022,Türkiye,export,Iraq,4160,270.0,270.0
+2022,United Kingdom,export,World,186773,53.0,53.0
+2022,United Kingdom,export,China,173881,50.0,50.0
+2022,United Kingdom,export,USA,12892,3.0,3.0
+2022,USA,export,World,5215879,485.0,485.0
+2022,USA,export,Australia,118803,3.0,3.0
+2022,USA,export,Bermuda,3924,2.0,2.0
+2022,USA,export,Canada,28844,35.0,35.0
+2022,USA,export,China,120261,61.0,61.0
+2022,USA,export,Finland,2680846,273.0,273.0
+2022,USA,export,France,60808,7.0,7.0
+2022,USA,export,Germany,214618,18.0,18.0
+2022,USA,export,Italy,78880,6.0,6.0
+2022,USA,export,Japan,71033,6.0,6.0
+2022,USA,export,Rep. of Korea,14165,2.0,2.0
+2022,USA,export,Mauritius,35936,11.0,11.0
+2022,USA,export,Netherlands,398063,9.0,9.0
+2022,USA,export,Philippines,20631,4.0,4.0
+2022,USA,export,Sweden,42617,1.0,1.0
+2022,USA,export,Switzerland,37183,1.0,1.0
+2022,USA,export,United Kingdom,1289267,46.0,46.0
+2023,Australia,import,World,39801,1.376,1.376
+2023,Australia,import,USA,39801,1.376,1.376
+2023,Austria,import,World,42,3.0,3.0
+2023,Austria,import,Germany,42,3.0,3.0
+2023,Bahamas,import,World,24937,1.361,1.361
+2023,Bahamas,import,USA,24937,1.361,1.361
+2023,Bermuda,import,World,42883,500.0,500.0
+2023,Bermuda,import,USA,42883,500.0,500.0
+2023,Botswana,import,World,7506,100.0,1.0
+2023,Botswana,import,South Africa,7506,100.0,1.0
+2023,Brunei Darussalam,import,World,56057,16070.0,16070.0
+2023,Brunei Darussalam,import,Singapore,56057,16070.0,16070.0
+2023,Australia,export,World,11955,457.0,457.0
+2023,Australia,export,Fiji,2598,5.0,5.0
+2023,Australia,export,New Zealand,6644,2.0,2.0
+2023,Australia,export,Timor-Leste,2714,450.0,450.0
+2023,Belgium,export,World,37073,52.94,52.94
+2023,Belgium,export,Côte d'Ivoire,36316,33.6,33.6
+2023,Belgium,export,Nigeria,757,19.34,19.34
+2023,Canada,import,World,7426,5.0,5.0
+2023,Canada,import,China,21,2.0,2.0
+2023,Canada,import,USA,7406,3.0,3.0
+2023,China,import,World,8803376,0.567,0.567
+2023,China,import,France,30816,0.001,0.001
+2023,China,import,Russian Federation,8740549,0.564,0.564
+2023,China,import,USA,32011,0.002,0.002
+2023,Croatia,import,World,14680,0.625,0.625
+2023,Croatia,import,France,14680,0.625,0.625
+2023,Canada,export,World,12641827,68.309,68.309
+2023,Canada,export,France,12584612,68.0,68.0
+2023,Canada,export,Saudi Arabia,57215,0.309,0.309
+2023,Fiji,import,World,11682,1445.27,1445.27
+2023,Fiji,import,Australia,11682,1445.27,1445.27
+2023,Finland,import,World,2757961,22.768,22.768
+2023,Finland,import,Russian Federation,399517,5.768,5.768
+2023,Finland,import,USA,2358444,17.0,17.0
+2023,France,import,World,13763944,,0.0
+2023,France,import,Belgium,90978,11265.0,11265.0
+2023,France,import,Canada,12784550,,0.0
+2023,France,import,Russian Federation,873981,24.0,24.0
+2023,France,import,"Areas, nes",14435,1.0,1.0
+2023,Fiji,export,World,2875,2162.67,2162.67
+2023,Fiji,export,Vanuatu,1759,430.09,430.09
+2023,Fiji,export,Samoa,1116,1732.58,1732.58
+2023,Finland,export,World,334266,112.022,112.022
+2023,Finland,export,Germany,334201,112.0,112.0
+2023,Finland,export,India,65,0.022,0.022
+2023,France,export,World,9975408,,0.0
+2023,France,export,Austria,39267,2.0,2.0
+2023,France,export,Bulgaria,1449795,9200.0,9200.0
+2023,France,export,Canada,51977,,0.0
+2023,France,export,China,31209,9.0,9.0
+2023,France,export,Croatia,14861,1.0,1.0
+2023,France,export,Denmark,28304,1.0,1.0
+2023,France,export,Finland,442472,,0.0
+2023,France,export,Germany,316481,24.939,24.939
+2023,France,export,"China, Hong Kong SAR",123259,,0.0
+2023,France,export,Japan,522602,35.645,35.645
+2023,France,export,Rep. of Korea,73975,2.815,2.815
+2023,France,export,Netherlands,48377,3.0,3.0
+2023,France,export,Portugal,14457,1.0,1.0
+2023,France,export,India,409889,8.0,8.0
+2023,France,export,Slovenia,31755,1.0,1.0
+2023,France,export,Switzerland,11304,56.0,56.0
+2023,France,export,United Kingdom,2359137,133.513,133.513
+2023,France,export,USA,4006285,,0.0
+2023,Germany,import,World,747359,138.983,138.983
+2023,Germany,import,Canada,197968,83.0,83.0
+2023,Germany,import,France,53950,21.0,21.0
+2023,Germany,import,USA,495442,34.983,34.983
+2023,"China, Hong Kong SAR",import,World,122730,,0.0
+2023,"China, Hong Kong SAR",import,France,122730,,0.0
+2023,Germany,export,World,65830,9011.0,9011.0
+2023,Germany,export,Switzerland,65830,9011.0,9011.0
+2023,Greece,export,World,779,50.0,50.0
+2023,Greece,export,Malta,779,50.0,50.0
+2023,Guatemala,export,World,17132,2907.0,2907.0
+2023,Guatemala,export,Honduras,17132,2907.0,2907.0
+2023,Indonesia,import,World,2164630,30252.0,30252.0
+2023,Indonesia,import,Canada,2461,8.0,8.0
+2023,Indonesia,import,China,2156121,28961.0,28961.0
+2023,Indonesia,import,Germany,4528,16.0,16.0
+2023,Indonesia,import,Singapore,1520,1267.0,1267.0
+2023,Israel,import,World,717000,,0.0
+2023,Israel,import,USA,717000,,0.0
+2023,Jamaica,import,World,10003,981.0,981.0
+2023,Jamaica,import,USA,10003,981.0,981.0
+2023,Japan,import,World,1479083,11.0,11.0
+2023,Japan,import,France,474811,8.0,8.0
+2023,Japan,import,Russian Federation,18648,1.0,1.0
+2023,Japan,import,USA,985624,2.0,2.0
+2023,Kazakhstan,import,World,775,1.0,1.0
+2023,Kazakhstan,import,Russian Federation,775,1.0,1.0
+2023,Rep. of Korea,import,World,93588,13.585,13.585
+2023,Rep. of Korea,import,Canada,15999,0.66,0.66
+2023,Rep. of Korea,import,France,59053,0.025,0.025
+2023,Rep. of Korea,import,Russian Federation,12800,1.2,1.2
+2023,Rep. of Korea,import,USA,5736,11.7,11.7
+2023,Luxembourg,import,World,874,20.0,20.0
+2023,Luxembourg,import,France,874,20.0,20.0
+2023,Israel,export,World,6000,,0.0
+2023,Israel,export,Germany,6000,,0.0
+2023,Italy,export,World,8187,59.0,59.0
+2023,Italy,export,Serbia,8187,59.0,59.0
+2023,Kenya,export,World,425,62.0,62.0
+2023,Kenya,export,Congo,425,62.0,62.0
+2023,Malaysia,export,World,296457,27984.0,27984.0
+2023,Malaysia,export,Japan,296457,27984.0,27984.0
+2023,Netherlands,import,World,45240,6.0,6.0
+2023,Netherlands,import,Bulgaria,1,0.0,0.0
+2023,Netherlands,import,Estonia,1,0.0,0.0
+2023,Netherlands,import,France,45238,6.0,6.0
+2023,Niger,import,World,13211,470.0,470.0
+2023,Niger,import,China,13211,470.0,470.0
+2023,Norway,import,World,130136,18891.0,18891.0
+2023,Norway,import,China,119768,17491.0,17491.0
+2023,Norway,import,Germany,10368,1400.0,1400.0
+2023,Portugal,import,World,14367,500.0,500.0
+2023,Portugal,import,France,14367,500.0,500.0
+2023,Romania,import,World,183657,894.0,894.0
+2023,Romania,import,Hungary,5024,28.0,28.0
+2023,Romania,import,Netherlands,11670,66.0,66.0
+2023,Romania,import,Poland,166963,800.0,800.0
+2023,Oman,export,World,519789,163.0,163.0
+2023,Oman,export,United Kingdom,519789,163.0,163.0
+2023,Norway,export,World,42268,76.0,76.0
+2023,Norway,export,USA,42268,76.0,76.0
+2023,Singapore,import,World,873508,18356.3,18356.3
+2023,Singapore,import,France,3844,86.26,86.26
+2023,Singapore,import,Indonesia,11584,8965.0,8965.0
+2023,Singapore,import,"Other Asia, nes",319,13.1,13.1
+2023,Singapore,import,Timor-Leste,76,266.6,266.6
+2023,Singapore,import,Qatar,856661,9025.0,9025.0
+2023,Singapore,import,USA,1024,0.34,0.34
+2023,Slovenia,import,World,31028,0.1,0.1
+2023,Slovenia,import,Russian Federation,31028,0.1,0.1
+2023,South Africa,import,World,409745,22707.0,22707.0
+2023,South Africa,import,Qatar,409745,22707.0,22707.0
+2023,Zimbabwe,import,World,4554,22.5,22.5
+2023,Zimbabwe,import,South Africa,4554,22.5,22.5
+2023,Singapore,export,World,976033,19895.72,19895.72
+2023,Singapore,export,Australia,7241,3.82,3.82
+2023,Singapore,export,Myanmar,1593,222.0,222.0
+2023,Singapore,export,Indonesia,56391,9262.7,9262.7
+2023,Singapore,export,Malaysia,862874,9131.7,9131.7
+2023,Singapore,export,Maldives,3033,397.0,397.0
+2023,Singapore,export,Thailand,44675,878.44,878.44
+2023,Singapore,export,USA,226,0.06,0.06
+2023,Slovakia,export,World,18,3.0,3.0
+2023,Slovakia,export,Germany,18,3.0,3.0
+2023,South Africa,export,World,7978,45.0,45.0
+2023,South Africa,export,Zimbabwe,7978,45.0,45.0
+2023,Spain,import,World,35434,39.19,39.19
+2023,Spain,import,Denmark,14302,31.0,31.0
+2023,Spain,import,France,21131,8.19,8.19
+2023,Spain,export,World,3617,12.5,12.5
+2023,Spain,export,France,2168,6.75,6.75
+2023,Spain,export,Portugal,1448,5.75,5.75
+2023,Sweden,import,World,42883,,0.0
+2023,Sweden,import,Denmark,42883,,0.0
+2023,Switzerland,import,World,471,53.0,53.0
+2023,Switzerland,import,France,388,50.0,50.0
+2023,Switzerland,import,Germany,82,3.0,3.0
+2023,Switzerland,export,World,2859,59.0,59.0
+2023,Switzerland,export,France,2859,59.0,59.0
+2023,Thailand,export,World,270906,1879.0,1879.0
+2023,Thailand,export,Indonesia,7006,4.0,4.0
+2023,Thailand,export,"Other Asia, nes",263900,1875.0,1875.0
+2023,United Kingdom,import,World,1890638,16481.141,16481.141
+2023,United Kingdom,import,Canada,925712,12663.0,12663.0
+2023,United Kingdom,import,China,377808,18.0,18.0
+2023,United Kingdom,import,France,62303,10.0,10.0
+2023,United Kingdom,import,Russian Federation,90832,7.0,7.0
+2023,United Kingdom,import,USA,433984,3783.141,3783.141
+2023,USA,import,World,4191323,123.0,123.0
+2023,USA,import,Canada,3089414,69.0,69.0
+2023,USA,import,France,289207,31.0,31.0
+2023,USA,import,Norway,20310,5.0,5.0
+2023,USA,import,Russian Federation,792392,18.0,18.0
+2023,USA,export,World,2429975,560.0,560.0
+2023,USA,export,Australia,35953,1.0,1.0
+2023,USA,export,Canada,7437,3.0,3.0
+2023,USA,export,Chile,50000,1.0,1.0
+2023,USA,export,China,20543,1.0,1.0
+2023,USA,export,Colombia,3234,200.0,200.0
+2023,USA,export,Finland,244725,13.0,13.0
+2023,USA,export,Germany,721652,127.0,127.0
+2023,USA,export,"China, Hong Kong SAR",12772,1.0,1.0
+2023,USA,export,Israel,28608,2.0,2.0
+2023,USA,export,Japan,579036,23.0,23.0
+2023,USA,export,Rep. of Korea,12250,1.0,1.0
+2023,USA,export,Netherlands,23249,1.0,1.0
+2023,USA,export,Philippines,13042,3.0,3.0
+2023,USA,export,India,205200,157.0,157.0
+2023,USA,export,Türkiye,28843,1.0,1.0
+2023,USA,export,United Kingdom,443431,25.0,25.0
+2024,Angola,import,World,3216,91.0,91.0
+2024,Angola,import,Congo,3216,91.0,91.0
+2024,Australia,import,World,45321,13.93,13.93
+2024,Australia,import,Canada,24260,8.93,8.93
+2024,Australia,import,USA,21061,5.0,5.0
+2024,Austria,import,World,8830,9.0,9.0
+2024,Austria,import,France,8830,9.0,9.0
+2024,Bahamas,import,World,5190,13.154,13.154
+2024,Bahamas,import,USA,5190,13.154,13.154
+2024,Bermuda,import,World,15295,12000.0,12000.0
+2024,Bermuda,import,USA,15295,12000.0,12000.0
+2024,Botswana,import,World,1501,6.0,6.0
+2024,Botswana,import,South Africa,1501,6.0,6.0
+2024,Brunei Darussalam,import,World,43726,6769.0,6769.0
+2024,Brunei Darussalam,import,Singapore,43726,6769.0,6769.0
+2024,Canada,import,World,225045,255.0,255.0
+2024,Canada,import,Canada,225045,255.0,255.0
+2024,China,import,World,15209229,0.935,0.935
+2024,China,import,France,273389,0.012,0.012
+2024,China,import,Russian Federation,14935840,0.923,0.923
+2024,Dem. Rep. of the Congo,import,World,8577,1610.0,1610.0
+2024,Dem. Rep. of the Congo,import,China,8577,1610.0,1610.0
+2024,Croatia,import,World,29957,1.625,1.625
+2024,Croatia,import,France,29957,1.625,1.625
+2024,Denmark,import,World,43109,3116.0,3116.0
+2024,Denmark,import,Netherlands,25931,3114.0,3114.0
+2024,Denmark,import,USA,17177,2.0,2.0
+2024,Canada,export,World,20814032,319.0,319.0
+2024,Canada,export,France,7882430,43.0,43.0
+2024,Canada,export,USA,12931602,276.0,276.0
+2024,Denmark,export,World,21187,914.0,914.0
+2024,Denmark,export,Faroe Isds,1380,164.0,164.0
+2024,Denmark,export,Poland,19806,750.0,750.0
+2024,Fiji,import,World,1787,1810.45,1810.45
+2024,Fiji,import,Australia,1787,1810.45,1810.45
+2024,Finland,import,World,4463170,284.316,284.316
+2024,Finland,import,Canada,4463170,284.316,284.316
+2024,France,import,World,8004456,,0.0
+2024,France,import,Canada,7919341,,0.0
+2024,France,import,Germany,72926,158.0,158.0
+2024,France,import,Spain,31,2.0,2.0
+2024,France,import,USA,12157,3.0,3.0
+2024,Fiji,export,World,776,579.89,579.89
+2024,Fiji,export,Samoa,776,579.89,579.89
+2024,Finland,export,World,57127,4.004,4.004
+2024,Finland,export,Italy,57064,4.0,4.0
+2024,Finland,export,Japan,63,0.004,0.004
+2024,France,export,World,11936000,,0.0
+2024,France,export,Australia,24724,,0.0
+2024,France,export,Austria,31919,10.0,10.0
+2024,France,export,Canada,224780,,0.0
+2024,France,export,Croatia,14753,1.0,1.0
+2024,France,export,Germany,153203,11.0,11.0
+2024,France,export,"China, Hong Kong SAR",228731,,0.0
+2024,France,export,Japan,215867,5.0,5.0
+2024,France,export,Rep. of Korea,55217,4.697,4.697
+2024,France,export,Luxembourg,1020,1.0,1.0
+2024,France,export,Netherlands,8789,1.0,1.0
+2024,France,export,New Caledonia,11830,,0.0
+2024,France,export,Slovenia,27622,10.0,10.0
+2024,France,export,Spain,15490,1.0,1.0
+2024,France,export,Sweden,4405,1.0,1.0
+2024,France,export,Switzerland,28329,,0.0
+2024,France,export,United Kingdom,178529,,0.0
+2024,France,export,USA,10710792,247.488,247.488
+2024,Germany,import,World,363803,67.07,67.07
+2024,Germany,import,Canada,143643,64.0,64.0
+2024,Germany,import,Finland,213482,1.0,1.0
+2024,Germany,import,Sweden,5803,1.07,1.07
+2024,Germany,import,USA,875,1.0,1.0
+2024,Greece,import,World,8477,3.0,3.0
+2024,Greece,import,France,8477,3.0,3.0
+2024,Germany,export,World,689244,102.0,102.0
+2024,Germany,export,Switzerland,63113,2.0,2.0
+2024,Germany,export,USA,626132,100.0,100.0
+2024,Guatemala,export,World,6203,,0.0
+2024,Guatemala,export,Honduras,6203,,0.0
+2024,Indonesia,import,World,587241,15740.0,15740.0
+2024,Indonesia,import,Canada,37960,80.0,80.0
+2024,Indonesia,import,China,136762,1850.0,1850.0
+2024,Indonesia,import,Germany,16293,53.0,53.0
+2024,Indonesia,import,Malaysia,403,16.0,16.0
+2024,Indonesia,import,Qatar,362577,4707.0,4707.0
+2024,Indonesia,import,Singapore,26359,9001.0,9001.0
+2024,Indonesia,import,United Kingdom,730,22.0,22.0
+2024,Indonesia,import,USA,6157,11.0,11.0
+2024,Italy,import,World,11774,1.0,1.0
+2024,Italy,import,France,11774,1.0,1.0
+2024,Côte d'Ivoire,import,World,89296,1231.0,1231.0
+2024,Côte d'Ivoire,import,Belgium,89296,1231.0,1231.0
+2024,Jamaica,import,World,17805,367.0,367.0
+2024,Jamaica,import,USA,17805,367.0,367.0
+2024,Japan,import,World,516892,,0.0
+2024,Japan,import,France,207325,5.454,5.454
+2024,Japan,import,Russian Federation,3706,,0.0
+2024,Japan,import,United Kingdom,28507,,0.0
+2024,Japan,import,USA,277354,,0.0
+2024,Kazakhstan,import,World,11073,5.0,5.0
+2024,Kazakhstan,import,Russian Federation,11073,5.0,5.0
+2024,Jordan,import,World,75158,691.6,691.6
+2024,Jordan,import,United Arab Emirates,75158,691.6,691.6
+2024,Rep. of Korea,import,World,57018,6.3,6.3
+2024,Rep. of Korea,import,France,57018,6.3,6.3
+2024,Luxembourg,import,World,513,10.0,10.0
+2024,Luxembourg,import,Belgium,513,10.0,10.0
+2024,Malaysia,import,World,6942,566.26,566.26
+2024,Malaysia,import,Singapore,6942,566.26,566.26
+2024,Indonesia,export,World,642,3360.0,3360.0
+2024,Indonesia,export,Singapore,642,3360.0,3360.0
+2024,Malaysia,export,World,217284,,0.0
+2024,Malaysia,export,China,39768,,0.0
+2024,Malaysia,export,"China, Hong Kong SAR",7451,,0.0
+2024,Malaysia,export,Indonesia,162723,6407.0,6407.0
+2024,Malaysia,export,Japan,7234,,0.0
+2024,Malaysia,export,Singapore,109,,0.0
+2024,"Other Asia, nes",import,World,4206,1.0,1.0
+2024,"Other Asia, nes",import,Russian Federation,4206,1.0,1.0
+2024,Oman,import,World,1241,23.0,23.0
+2024,Oman,import,Qatar,1241,23.0,23.0
+2024,Namibia,import,World,305,3.0,3.0
+2024,Namibia,import,South Africa,305,3.0,3.0
+2024,Netherlands,import,World,308682,12.0,12.0
+2024,Netherlands,import,France,10734,1.0,1.0
+2024,Netherlands,import,USA,297948,11.0,11.0
+2024,New Zealand,import,World,71035,,0.0
+2024,New Zealand,import,Indonesia,71035,,0.0
+2024,Norway,import,World,34154,5464.0,5464.0
+2024,Norway,import,China,30833,5304.0,5304.0
+2024,Norway,import,Germany,2944,117.0,117.0
+2024,Norway,import,Poland,376,43.0,43.0
+2024,Peru,import,World,785,,0.0
+2024,Peru,import,China,785,,0.0
+2024,Portugal,import,World,347,7.0,7.0
+2024,Portugal,import,Germany,347,7.0,7.0
+2024,Romania,import,World,184749,694.002,694.002
+2024,Romania,import,Netherlands,1,0.002,0.002
+2024,Romania,import,Poland,170128,693.0,693.0
+2024,Romania,import,USA,14620,1.0,1.0
+2024,Netherlands,export,World,75879,4087.618,4087.618
+2024,Netherlands,export,Austria,655,35.276,35.276
+2024,Netherlands,export,Belgium,12237,230.0,230.0
+2024,Netherlands,export,Bulgaria,52,2.799,2.799
+2024,Netherlands,export,Croatia,9,0.466,0.466
+2024,Netherlands,export,Cyprus,14,0.758,0.758
+2024,Netherlands,export,Czechia,215,11.603,11.603
+2024,Netherlands,export,Denmark,16934,1625.0,1625.0
+2024,Netherlands,export,Estonia,129,6.939,6.939
+2024,Netherlands,export,Finland,619,22.0,22.0
+2024,Netherlands,export,Germany,2868,44.0,44.0
+2024,Netherlands,export,Greece,251,13.527,13.527
+2024,Netherlands,export,Hungary,107,5.772,5.772
+2024,Netherlands,export,Ireland,274,14.752,14.752
+2024,Netherlands,export,Italy,20951,262.0,262.0
+2024,Netherlands,export,Latvia,1390,127.0,127.0
+2024,Netherlands,export,Lithuania,17,0.933,0.933
+2024,Netherlands,export,Luxembourg,2913,66.0,66.0
+2024,Netherlands,export,Malta,24,1.283,1.283
+2024,Netherlands,export,Poland,633,34.11,34.11
+2024,Netherlands,export,Portugal,3947,464.0,464.0
+2024,Netherlands,export,Romania,344,18.542,18.542
+2024,Netherlands,export,Slovakia,29,1.574,1.574
+2024,Netherlands,export,Slovenia,24,1.283,1.283
+2024,Netherlands,export,Spain,1264,44.0,44.0
+2024,Netherlands,export,Sweden,9978,1054.0,1054.0
+2024,Singapore,import,World,48747,538.0,538.0
+2024,Singapore,import,Austria,165,1.0,1.0
+2024,Singapore,import,Czechia,1268,9.0,9.0
+2024,Singapore,import,Indonesia,261,300.0,300.0
+2024,Singapore,import,Malaysia,115,1.0,1.0
+2024,Singapore,import,United Kingdom,44939,200.0,200.0
+2024,Singapore,import,USA,1999,27.0,27.0
+2024,Slovakia,import,World,209,7.0,7.0
+2024,Slovakia,import,Romania,209,7.0,7.0
+2024,Slovenia,import,World,27531,0.1,0.1
+2024,Slovenia,import,Russian Federation,27531,0.1,0.1
+2024,Zimbabwe,import,World,39032,160.5,160.5
+2024,Zimbabwe,import,South Africa,39032,160.5,160.5
+2024,Singapore,export,World,72794,24380.04,24380.04
+2024,Singapore,export,Indonesia,26335,10250.0,10250.0
+2024,Singapore,export,Japan,299,0.78,0.78
+2024,Singapore,export,Malaysia,5140,164.26,164.26
+2024,Singapore,export,Viet Nam,41020,13965.0,13965.0
+2024,South Africa,export,World,54222,836.0,836.0
+2024,South Africa,export,Botswana,10767,500.0,500.0
+2024,South Africa,export,Namibia,4118,153.0,153.0
+2024,South Africa,export,Zimbabwe,39336,183.0,183.0
+2024,Spain,import,World,6642,64.0,64.0
+2024,Spain,import,China,6642,64.0,64.0
+2024,Spain,export,World,122,1.0,1.0
+2024,Spain,export,France,122,1.0,1.0
+2024,Sweden,import,World,76649,,0.0
+2024,Sweden,import,Denmark,55925,,0.0
+2024,Sweden,import,USA,20724,,0.0
+2024,Switzerland,import,World,188643,1293.919,1293.919
+2024,Switzerland,import,Canada,27834,190.919,190.919
+2024,Switzerland,import,China,8949,1070.0,1070.0
+2024,Switzerland,import,France,39259,11.0,11.0
+2024,Switzerland,import,Germany,64360,2.0,2.0
+2024,Switzerland,import,United Kingdom,48240,20.0,20.0
+2024,Switzerland,export,World,12113,180.0,180.0
+2024,Switzerland,export,Greece,12113,180.0,180.0
+2024,Egypt,import,World,86989,,0.0
+2024,Egypt,import,Qatar,86989,,0.0
+2024,United Kingdom,import,World,240211,49.0,49.0
+2024,United Kingdom,import,Canada,104702,27.0,27.0
+2024,United Kingdom,import,Germany,19627,3.0,3.0
+2024,United Kingdom,import,USA,115882,19.0,19.0
+2024,USA,import,World,23484237,625.0,625.0
+2024,USA,import,Canada,22332181,603.0,603.0
+2024,USA,import,France,132103,17.0,17.0
+2024,USA,import,Russian Federation,1019953,5.0,5.0
+2024,United Kingdom,export,World,347957,795.0,795.0
+2024,United Kingdom,export,Japan,9474,50.0,50.0
+2024,United Kingdom,export,"Other Asia, nes",35060,97.0,97.0
+2024,United Kingdom,export,Switzerland,47561,45.0,45.0
+2024,United Kingdom,export,USA,255862,603.0,603.0
+2024,USA,export,World,1756719,3283.0,3283.0
+2024,USA,export,Argentina,89864,371.0,371.0
+2024,USA,export,Australia,40265,2.0,2.0
+2024,USA,export,Denmark,13431,1.0,1.0
+2024,USA,export,France,44417,3.0,3.0
+2024,USA,export,Germany,7616,2.0,2.0
+2024,USA,export,Jamaica,37425,1171.0,1171.0
+2024,USA,export,Japan,856495,68.0,68.0
+2024,USA,export,Mexico,25570,1627.0,1627.0
+2024,USA,export,"Other Asia, nes",4150,1.0,1.0
+2024,USA,export,Netherlands,418102,15.0,15.0
+2024,USA,export,Philippines,6849,1.0,1.0
+2024,USA,export,Romania,14070,1.0,1.0
+2024,USA,export,Sweden,20648,1.0,1.0
+2024,USA,export,Switzerland,65037,4.0,4.0
+2024,USA,export,United Kingdom,112780,15.0,15.0
+2025,Angola,import,World,47869,25409.5,25409.5
+2025,Angola,import,Congo,47869,25409.5,25409.5
+2025,Australia,import,World,44088,0.05,0.05
+2025,Australia,import,USA,44088,0.05,0.05
+2025,Austria,import,World,10,,0.0
+2025,Austria,import,China,10,,0.0
+2025,Bahamas,import,World,75294,2.722,2.722
+2025,Bahamas,import,USA,75294,2.722,2.722
+2025,Belgium,import,World,660,10.0,10.0
+2025,Belgium,import,Côte d'Ivoire,660,10.0,10.0
+2025,Brunei Darussalam,import,World,6347,2618.0,2618.0
+2025,Brunei Darussalam,import,Singapore,6347,2618.0,2618.0
+2025,Belgium,export,World,2045,25.36,25.36
+2025,Belgium,export,Côte d'Ivoire,2045,25.36,25.36
+2025,Canada,import,World,148084,194.0,194.0
+2025,Canada,import,Canada,42975,174.0,174.0
+2025,Canada,import,Russian Federation,100875,9.0,9.0
+2025,Canada,import,USA,4234,11.0,11.0
+2025,China,import,World,17557449,1082.0,1082.0
+2025,China,import,France,125532,8.0,8.0
+2025,China,import,Russian Federation,17431917,1074.0,1074.0
+2025,Denmark,import,World,264676,32380.0,32380.0
+2025,Denmark,import,Netherlands,264676,32380.0,32380.0
+2025,Canada,export,World,12174907,428.0,428.0
+2025,Canada,export,France,11578861,64.0,64.0
+2025,Canada,export,Mexico,4800,4.0,4.0
+2025,Canada,export,USA,591246,360.0,360.0
+2025,Fiji,import,World,29730,5609.51,5609.51
+2025,Fiji,import,Australia,4046,1585.12,1585.12
+2025,Fiji,import,China,25684,4024.39,4024.39
+2025,Finland,import,World,4654396,623.192,623.192
+2025,Finland,import,Canada,4654396,623.192,623.192
+2025,France,import,World,9115397,,0.0
+2025,France,import,Canada,9062386,,0.0
+2025,France,import,Netherlands,47424,870.0,870.0
+2025,France,import,USA,5587,24.0,24.0
+2025,Fiji,export,World,3267,1178.86,1178.86
+2025,Fiji,export,Vanuatu,574,10.0,10.0
+2025,Fiji,export,Tonga,271,30.25,30.25
+2025,Fiji,export,Samoa,2421,1138.61,1138.61
+2025,Finland,export,World,245,,0.0
+2025,Finland,export,Italy,245,,0.0
+2025,France,export,World,18159134,,0.0
+2025,France,export,Australia,30437,2.0,2.0
+2025,France,export,Austria,8324,1.0,1.0
+2025,France,export,Canada,42139,2.0,2.0
+2025,France,export,Denmark,53059,,0.0
+2025,France,export,Finland,4712236,,0.0
+2025,France,export,French Polynesia,2318,270.0,270.0
+2025,France,export,Germany,565002,33.0,33.0
+2025,France,export,"China, Hong Kong SAR",150023,,0.0
+2025,France,export,Côte d'Ivoire,2053,80.0,80.0
+2025,France,export,Japan,134320,33.592,33.592
+2025,France,export,Rep. of Korea,88143,12.0,12.0
+2025,France,export,"Other Asia, nes",112038,,0.0
+2025,France,export,Netherlands,174215,12.0,12.0
+2025,France,export,Singapore,114120,,0.0
+2025,France,export,Slovenia,29389,1.0,1.0
+2025,France,export,Spain,48313,2.0,2.0
+2025,France,export,Sweden,2760388,,0.0
+2025,France,export,Switzerland,123105,89.715,89.715
+2025,France,export,United Kingdom,979725,146.45,146.45
+2025,France,export,USA,8029785,1886.139,1886.139
+2025,Germany,import,World,831256,426.159,426.159
+2025,Germany,import,France,288957,78.0,78.0
+2025,Germany,import,Netherlands,310,0.159,0.159
+2025,Germany,import,Russian Federation,96412,16.0,16.0
+2025,Germany,import,USA,445577,332.0,332.0
+2025,Guatemala,export,World,16405,3309.0,3309.0
+2025,Guatemala,export,Honduras,16405,3309.0,3309.0
+2025,Hungary,import,World,22,29.0,29.0
+2025,Hungary,import,China,22,29.0,29.0
+2025,Iceland,import,World,14635,1673.0,1673.0
+2025,Iceland,import,Estonia,54,1.0,1.0
+2025,Iceland,import,Germany,6015,340.0,340.0
+2025,Iceland,import,Netherlands,8567,1332.0,1332.0
+2025,Indonesia,import,World,45692,4027.619,4027.619
+2025,Indonesia,import,Canada,20517,5.135,5.135
+2025,Indonesia,import,Germany,11064,2.134,2.134
+2025,Indonesia,import,Qatar,2625,660.0,660.0
+2025,Indonesia,import,Singapore,10319,3360.0,3360.0
+2025,Indonesia,import,USA,1167,0.35,0.35
+2025,Israel,import,World,43000,,0.0
+2025,Israel,import,USA,43000,,0.0
+2025,Japan,import,World,747453,17.408,17.408
+2025,Japan,import,France,17524,0.408,0.408
+2025,Japan,import,Russian Federation,87152,13.0,13.0
+2025,Japan,import,USA,642778,4.0,4.0
+2025,Kenya,import,World,400,350.0,350.0
+2025,Kenya,import,United Rep. of Tanzania,400,350.0,350.0
+2025,Rep. of Korea,import,World,90696,9.033,9.033
+2025,Rep. of Korea,import,France,65433,4.2,4.2
+2025,Rep. of Korea,import,USA,25263,4.833,4.833
+2025,Malaysia,import,World,4763,109.79,109.79
+2025,Malaysia,import,Japan,631,0.4,0.4
+2025,Malaysia,import,Singapore,4132,109.39,109.39
+2025,Côte d'Ivoire,export,World,1577,2.0,2.0
+2025,Côte d'Ivoire,export,Guinea,1577,2.0,2.0
+2025,Malaysia,export,World,35145,1222.8,1222.8
+2025,Malaysia,export,Belgium,1467,100.8,100.8
+2025,Malaysia,export,Indonesia,33678,1122.0,1122.0
+2025,Namibia,import,World,4206,169.0,169.0
+2025,Namibia,import,South Africa,4206,169.0,169.0
+2025,Netherlands,import,World,244332,147.003,147.003
+2025,Netherlands,import,Czechia,5,0.003,0.003
+2025,Netherlands,import,Finland,418,45.0,45.0
+2025,Netherlands,import,France,80884,83.0,83.0
+2025,Netherlands,import,Greece,20,2.0,2.0
+2025,Netherlands,import,Ireland,41,4.0,4.0
+2025,Netherlands,import,Italy,6,1.0,1.0
+2025,Netherlands,import,Lithuania,26,3.0,3.0
+2025,Netherlands,import,Spain,17,2.0,2.0
+2025,Netherlands,import,Sweden,54,6.0,6.0
+2025,Netherlands,import,USA,162861,1.0,1.0
+2025,New Zealand,import,World,53879,,0.0
+2025,New Zealand,import,Indonesia,53879,,0.0
+2025,Norway,import,World,15814,1903.0,1903.0
+2025,Norway,import,China,846,77.0,77.0
+2025,Norway,import,Germany,14968,1826.0,1826.0
+2025,Portugal,import,World,479,9.0,9.0
+2025,Portugal,import,Germany,479,9.0,9.0
+2025,Romania,import,World,104597,2196.6,2196.6
+2025,Romania,import,Hungary,22666,1982.0,1982.0
+2025,Romania,import,Poland,67513,214.0,214.0
+2025,Romania,import,Russian Federation,14418,0.6,0.6
+2025,Senegal,import,World,1601,50.0,50.0
+2025,Senegal,import,USA,1601,50.0,50.0
+2025,Netherlands,export,World,1230025,124441.489,124441.489
+2025,Netherlands,export,Austria,9786,510.0,510.0
+2025,Netherlands,export,Belgium,172929,16515.0,16515.0
+2025,Netherlands,export,Bulgaria,286,18.0,18.0
+2025,Netherlands,export,Croatia,425,6.0,6.0
+2025,Netherlands,export,Cyprus,410,15.0,15.0
+2025,Netherlands,export,Czechia,4882,247.0,247.0
+2025,Netherlands,export,Denmark,223078,25197.0,25197.0
+2025,Netherlands,export,Estonia,2162,66.0,66.0
+2025,Netherlands,export,Finland,10230,467.0,467.0
+2025,Netherlands,export,France,112541,15901.0,15901.0
+2025,Netherlands,export,Germany,280818,21108.0,21108.0
+2025,Netherlands,export,Greece,4543,219.0,219.0
+2025,Netherlands,export,Hungary,4236,268.0,268.0
+2025,Netherlands,export,Iceland,7640,1258.0,1258.0
+2025,Netherlands,export,Ireland,3411,92.0,92.0
+2025,Netherlands,export,Italy,50221,754.0,754.0
+2025,Netherlands,export,Latvia,13300,1393.0,1393.0
+2025,Netherlands,export,Lithuania,193,6.0,6.0
+2025,Netherlands,export,Luxembourg,3998,164.0,164.0
+2025,Netherlands,export,Malta,3330,109.0,109.0
+2025,Netherlands,export,Norway,15955,2093.0,2093.0
+2025,Netherlands,export,Poland,1033,104.489,104.489
+2025,Netherlands,export,Portugal,17332,2293.0,2293.0
+2025,Netherlands,export,Romania,2634,105.0,105.0
+2025,Netherlands,export,Slovakia,1392,109.0,109.0
+2025,Netherlands,export,Slovenia,365,9.0,9.0
+2025,Netherlands,export,Spain,21496,1347.0,1347.0
+2025,Netherlands,export,Sweden,171765,19153.0,19153.0
+2025,Netherlands,export,Switzerland,88571,14884.0,14884.0
+2025,Netherlands,export,United Kingdom,1064,31.0,31.0
+2025,Norway,export,World,455,65.0,65.0
+2025,Norway,export,USA,455,65.0,65.0
+2025,Poland,export,World,141,1.0,1.0
+2025,Poland,export,Germany,141,1.0,1.0
+2025,Singapore,import,World,147426,4880.49,4880.49
+2025,Singapore,import,Canada,117507,2.1,2.1
+2025,Singapore,import,China,1223,1602.0,1602.0
+2025,Singapore,import,Czechia,433,3.0,3.0
+2025,Singapore,import,Indonesia,230,1200.0,1200.0
+2025,Singapore,import,Japan,866,4.62,4.62
+2025,Singapore,import,Malaysia,4286,1968.77,1968.77
+2025,Singapore,import,United Kingdom,22882,100.0,100.0
+2025,Slovenia,import,World,29923,0.001,0.001
+2025,Slovenia,import,Russian Federation,29923,0.001,0.001
+2025,Singapore,export,World,52650,57593.82,57593.82
+2025,Singapore,export,Brunei Darussalam,1658,227.4,227.4
+2025,Singapore,export,Indonesia,27913,44060.0,44060.0
+2025,Singapore,export,Japan,833,2.3,2.3
+2025,Singapore,export,Rep. of Korea,800,90.0,90.0
+2025,Singapore,export,Malaysia,13602,13190.0,13190.0
+2025,Singapore,export,Philippines,6834,15.0,15.0
+2025,Singapore,export,Timor-Leste,561,9.0,9.0
+2025,Singapore,export,USA,449,0.12,0.12
+2025,South Africa,export,World,6052,62.5,62.5
+2025,South Africa,export,Botswana,83,40.0,40.0
+2025,South Africa,export,Zimbabwe,5970,22.5,22.5
+2025,Spain,import,World,85663,13.52,13.52
+2025,Spain,import,France,31353,10.0,10.0
+2025,Spain,import,Germany,54310,3.52,3.52
+2025,Switzerland,import,World,241947,15735.117,15735.117
+2025,Switzerland,import,Canada,75098,3640.117,3640.117
+2025,Switzerland,import,China,10003,1350.0,1350.0
+2025,Switzerland,import,France,128,9.0,9.0
+2025,Switzerland,import,Germany,42307,6349.0,6349.0
+2025,Switzerland,import,Netherlands,28790,4378.0,4378.0
+2025,Switzerland,import,Russian Federation,18938,3.0,3.0
+2025,Switzerland,import,USA,66684,6.0,6.0
+2025,Thailand,export,World,4773,1.0,1.0
+2025,Thailand,export,Indonesia,4773,1.0,1.0
+2025,United Kingdom,import,World,1273256,568.367,568.367
+2025,United Kingdom,import,Canada,1116338,100.367,100.367
+2025,United Kingdom,import,China,136701,416.0,416.0
+2025,United Kingdom,import,United Kingdom,13133,46.0,46.0
+2025,United Kingdom,import,USA,7084,6.0,6.0
+2025,USA,import,World,8240325,628.0,628.0
+2025,USA,import,Canada,8105566,601.0,601.0
+2025,USA,import,France,88309,4.0,4.0
+2025,USA,import,Russian Federation,46450,23.0,23.0
+2025,United Kingdom,export,World,2137325,,0.0
+2025,United Kingdom,export,Australia,162809,525.831,525.831
+2025,United Kingdom,export,France,48289,13.0,13.0
+2025,United Kingdom,export,Germany,245578,154.546,154.546
+2025,United Kingdom,export,Rep. of Korea,36909,,0.0
+2025,United Kingdom,export,"Other Asia, nes",38548,4.0,4.0
+2025,United Kingdom,export,Saudi Arabia,37193,80.0,80.0
+2025,United Kingdom,export,Switzerland,39755,,0.0
+2025,United Kingdom,export,USA,1528243,979.574,979.574
+2025,United Rep. of Tanzania,export,World,800,500.0,500.0
+2025,United Rep. of Tanzania,export,Kenya,800,500.0,500.0
+2025,USA,export,World,2162097,148.0,148.0
+2025,USA,export,Australia,42671,1.0,1.0
+2025,USA,export,Canada,106188,20.0,20.0
+2025,USA,export,France,5191,10.0,10.0
+2025,USA,export,Germany,438497,8.0,8.0
+2025,USA,export,Israel,41324,4.0,4.0
+2025,USA,export,Japan,991408,90.0,90.0
+2025,USA,export,Rep. of Korea,48972,2.0,2.0
+2025,USA,export,Netherlands,166281,3.0,3.0
+2025,USA,export,Romania,14419,1.0,1.0
+2025,USA,export,India,243124,6.0,6.0
+2025,USA,export,Switzerland,64022,3.0,3.0

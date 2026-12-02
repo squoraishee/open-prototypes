@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Prototypes</title>
+<meta name="description" content="Data stories, simulations, a ray tracer, a splat landscape and a game. Each one runs in the browser, with no install.">
+<style>
+:root { --bg: #f6f5f1; --ink: #16181d; --ink-2: #555a66; --rule: #dedcd5; --card: #ffffff; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e1013; --ink: #eceef2; --ink-2: #9aa0ad; --rule: #23262d; --card: #16191e; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e1013; --ink: #eceef2; --ink-2: #9aa0ad; --rule: #23262d; --card: #16191e; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 56px 16px 72px; }
+h1 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -.02em; margin: 0 0 8px; }
+.dek { color: var(--ink-2); margin: 0 0 36px; max-width: 60ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+a.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; color: inherit; text-decoration: none; }
+a.card:hover, a.card:focus-visible { border-color: var(--ink-2); }
+.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--rule); }
+.card div { padding: 14px 16px 18px; }
+.card h2 { font-size: 19px; margin: 0 0 4px; }
+.card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Open Prototypes</h1>
+  <p class="dek">Data stories, simulations, a ray tracer, a splat landscape and a game. Each one runs in the browser, with no install.</p>
+  <div class="grid">
+    <a class="card" href="helium-3-goes-east/"><img src="helium-3-goes-east/screenshot.png" alt="" loading="lazy"><div><h2>Helium-3 Goes East</h2><p>Quantum computers need helium-3 to get cold. UN trade records show Russia's helium-3 now goes almost entirely to China, which became the world's biggest importer in 2025.</p></div></a>
+    <a class="card" href="who-did-the-math/"><img src="who-did-the-math/screenshot.png" alt="" loading="lazy"><div><h2>Who Did the Math?</h2><p>About 4 in 10 new theoretical physics papers on arXiv now say an AI model helped, up from 1 in 20 a year ago. Most say the AI worked on calculations, code or proofs.</p></div></a>
+    <a class="card" href="next-door-to-the-dig/"><img src="next-door-to-the-dig/screenshot.png" alt="" loading="lazy"><div><h2>Next Door to the Dig</h2><p>After a Brooklyn building fell into the excavation next door, city records show 1,555 lots with active excavation permits and more than 2,000 homes built before 1940 that share a lot line with one.</p></div></a>
+    <a class="card" href="mine-waste/"><img src="mine-waste/screenshot.png" alt="" loading="lazy"><div><h2>Untested Mine Waste</h2><p>The USGS has mapped 1,498 old mine waste piles as possible sources of critical minerals. Lab samples of the waste exist for 265. Five animated figures on what is known, who lives nearby, and why lithium is not the story.</p></div></a>
+    <a class="card" href="heavy-birds/"><img src="heavy-birds/demo.gif" alt="" loading="lazy"><div><h2>Heavy Birds</h2><p>Wildlife strikes on U.S. aircraft from 35 years of FAA reports: which animals do the damage, and why eagles and vultures are being hit more often.</p></div></a>
+    <a class="card" href="forest-light/"><img src="forest-light/demo.gif" alt="" loading="lazy"><div><h2>Reading the Light Under a Forest</h2><p>Sunlight followed into a forest one photon at a time, from a prism to a leaf to the dim, far-red light on the forest floor.</p></div></a>
+    <a class="card" href="turing-bloom/"><img src="turing-bloom/demo.gif" alt="" loading="lazy"><div><h2>Turing Bloom</h2><p>Gray-Scott reaction-diffusion, the chemistry behind spots and stripes on animals, in WebGL2.</p></div></a>
+    <a class="card" href="photon-ring/"><img src="photon-ring/demo.gif" alt="" loading="lazy"><div><h2>Photon Ring</h2><p>A ray tracer for a spinning black hole, with a tour of the M87* and Sagittarius A* results.</p></div></a>
+    <a class="card" href="faraday-quasicrystal/"><img src="faraday-quasicrystal/demo.gif" alt="" loading="lazy"><div><h2>Faraday Quasicrystal</h2><p>Faraday waves on a shaken fluid, from stripes and squares to quasicrystal patterns.</p></div></a>
+    <a class="card" href="luminous-basin/"><img src="luminous-basin/screenshot.png" alt="" loading="lazy"><div><h2>The Luminous Basin</h2><p>Trees, rivers, ruins and a floating crystal built from Gaussian splats, with time of day, fog, wind and rain.</p></div></a>
+    <a class="card" href="snakephoria/"><img src="snakephoria/screenshot.png" alt="" loading="lazy"><div><h2>Snakephoria</h2><p>A party-snake game: grow a cake chain across 21 levels and beat the bosses on the way to the finale.</p></div></a>
+  </div>
+</main>
+</body>
+</html>

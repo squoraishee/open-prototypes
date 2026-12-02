@@ -1,0 +1,446 @@
+<title>Next Door to the Dig</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{
+  --bg:#e3e1dc; --panel:#efede8; --ink:#1c1e21; --muted:#5a5e65; --rule:#c5c2ba;
+  --brick:#a5402a; --newer:#8f9399; --pit:#d9690a; --soil:#b9a68c; --soil2:#a8937a;
+  --dob:#1e6a49; --sign:#1f5c3f; --signink:#f4f4f0; --hl:#111;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17181a; --panel:#202225; --ink:#ebeae6; --muted:#a2a6ac; --rule:#36393e;
+  --brick:#cf6247; --newer:#6d7177; --pit:#ff8c2e; --soil:#4a4036; --soil2:#3c342c;
+  --dob:#3aa577; --sign:#24704c; --signink:#f4f4f0; --hl:#fff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17181a; --panel:#202225; --ink:#ebeae6; --muted:#a2a6ac; --rule:#36393e;
+  --brick:#cf6247; --newer:#6d7177; --pit:#ff8c2e; --soil:#4a4036; --soil2:#3c342c;
+  --dob:#3aa577; --sign:#24704c; --signink:#f4f4f0; --hl:#fff; color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:980px;margin:0 auto}
+.col{max-width:660px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,7vw,74px);font-weight:700;letter-spacing:-.01em;text-transform:uppercase}
+h2{font-size:clamp(30px,4.6vw,44px);font-weight:700;text-transform:uppercase}
+.kick{font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pit)}
+p{margin:0}
+.dek{font-size:20px;line-height:1.5;color:var(--ink)}
+.muted{color:var(--muted)}
+header{display:grid;gap:18px;padding-block:40px 18px}
+section{display:grid;gap:16px;padding-block:44px 8px;border-top:1px solid var(--rule);margin-top:36px}
+.fig{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:16px;display:grid;gap:12px;position:relative}
+.figbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.cap{font:13px/1.45 var(--mono);color:var(--muted)}
+button.rp{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:2px;padding:8px 10px;cursor:pointer}
+button.rp:hover,button.rp:focus-visible{border-color:var(--pit);outline:none;color:var(--pit)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--mono);fill:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);background:var(--panel)}
+.stat{padding:14px 14px 12px;border-right:1px solid var(--rule);display:grid;gap:4px;min-width:0}
+.stat:last-child{border-right:0}
+.stat b{font:700 clamp(32px,5vw,48px)/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;line-height:1.35;color:var(--muted)}
+.stat.o b{color:var(--pit)} .stat.r b{color:var(--brick)}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:13px/1.3 var(--mono);color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px;border-radius:50%}
+.legend i.sq{border-radius:1px}
+.blockgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:760px){.blockgrid{grid-template-columns:1fr}}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:2px solid var(--rule)}
+ol.tl li{padding:7px 0 7px 14px;position:relative;cursor:pointer;opacity:.42;transition:opacity .35s}
+ol.tl li.on{opacity:1}
+ol.tl li::before{content:"";position:absolute;left:-7px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--rule)}
+ol.tl li.on::before{border-color:var(--ink)}
+ol.tl li.cur::before{background:var(--pit);border-color:var(--pit)}
+ol.tl li.dead.on::before{background:var(--brick);border-color:var(--brick)}
+ol.tl li:focus-visible{outline:2px solid var(--pit);outline-offset:2px}
+.tl .d{font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tl .t{font-size:15px;line-height:1.4}
+.tl .s{font:11px/1.3 var(--mono);color:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:12px/1.4 var(--mono);padding:7px 9px;border-radius:2px;max-width:240px;opacity:0;transition:opacity .12s;z-index:5}
+.tip b{font-weight:500}
+table{border-collapse:collapse;width:100%;font:14px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.tblwrap{overflow-x:auto}
+.signs{display:grid;gap:8px}
+.sgn{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+.sgn .plate{background:var(--sign);color:var(--signink);font:600 15px/1.15 var(--display);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:3px;border:2px solid var(--signink);box-shadow:0 0 0 1px var(--sign);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sgn .bar{height:16px;background:var(--brick);border-radius:0 3px 3px 0;transform-origin:left;width:0}
+.sgn .row{display:flex;align-items:center;gap:8px;font:13px/1 var(--mono);color:var(--muted);min-width:0}
+@media (max-width:560px){.sgn{grid-template-columns:1fr}}
+.methods{font-size:15px;line-height:1.55;color:var(--muted);display:grid;gap:10px}
+.methods a{color:var(--ink)}
+.note{font-size:15px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="kick">New York City · building records through Nov. 18, 2026</div>
+  <h1>Next door to the dig</h1>
+  <p class="dek col">On Nov. 11, a three-story building from 1930 at 1321 Flatbush Ave. in Brooklyn fell into the excavation next door. Eight people died, two of them children. City permit records show 1,555 lots where digging is permitted right now. More than 2,000 homes built before 1940 share a wall or lot line with one of them.</p>
+  <div class="fig" id="hero">
+    <svg id="heroSvg" viewBox="0 0 960 380" role="img" aria-label="Diagram: an excavation deepens beside a 1930 brick building, exposing its shallow footing until a crack opens in its wall."></svg>
+    <div class="figbar"><span class="cap">Diagram, not to scale. Buildings of this era often sit on shallow footings, so digging below them can undermine their support.</span><button class="rp" id="heroRp">Replay</button></div>
+  </div>
+  <div class="stats" aria-label="Key numbers">
+    <div class="stat o"><b data-n="__T_SITES__">__T_SITES__</b><span>lots with an active excavation permit</span></div>
+    <div class="stat"><b data-n="__T_ADJ__">__T_ADJ__</b><span>buildings that share a lot line with one</span></div>
+    <div class="stat r"><b data-n="__T_OLD__">__T_OLD__</b><span>of those built before 1940</span></div>
+    <div class="stat r"><b data-n="__T_OLDU__">__T_OLDU__</b><span>apartments in the pre-1940 buildings</span></div>
+  </div>
+</header>
+
+<section>
+  <div class="kick">The block</div>
+  <h2>What the record shows at 2625 Bedford Ave.</h2>
+  <p class="col">The lot behind 1321 Flatbush Ave. held a one-story building until this year. Its owner, W6 Facility X LLC, filed to tear it down and put up a nine-story building. City records trace what happened next. Pick any step to see the block at that point.</p>
+  <div class="fig">
+    <div class="blockgrid">
+      <div>
+        <svg id="blockSvg" viewBox="0 0 520 520" role="img" aria-label="Tax lot map of Brooklyn block 5211, colored by year built, with the excavation lot and the collapsed building marked."></svg>
+        <div class="legend"><span><i class="sq" style="background:var(--brick)"></i>Built before 1940</span><span><i class="sq" style="background:var(--newer)"></i>Built 1940 or later</span><span><i class="sq" style="background:var(--pit)"></i>Excavation lot</span></div>
+      </div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <div class="figbar"><span class="cap">Block 5211, Flatbush, Brooklyn. Lot shapes: NYC Digital Tax Map. Year built and apartments: PLUTO.</span><button class="rp" id="blockRp">Replay</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="kick">The city</div>
+  <h2>Every permitted dig, and the old homes beside it</h2>
+  <p class="col">Each orange square is a lot with an active excavation permit. Each red dot is a home built before 1940 that shares a lot line with one. The dots fill in by the year the building went up. Hover for details.</p>
+  <div class="fig" id="mapFig">
+    <svg id="mapSvg" viewBox="0 0 900 820" role="img" aria-label="Map of New York City showing 1,555 excavation sites and the pre-1940 homes next to them."></svg>
+    <div class="tip" id="mapTip"></div>
+    <div class="figbar"><div class="legend"><span><i class="sq" style="background:var(--pit)"></i>Active excavation permit</span><span><i style="background:var(--brick)"></i>Pre-1940 home next door</span></div><button class="rp" id="mapRp">Replay</button></div>
+  </div>
+  <div class="tblwrap"><table id="borTbl"><thead><tr><th>Borough</th><th>Dig sites</th><th>Buildings next door</th><th>Pre-1940 homes next door</th><th>Their apartments</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section>
+  <div class="kick">The neighbors</div>
+  <h2>Half the buildings beside the digs are as old as 1321 Flatbush</h2>
+  <p class="col">Every building that shares a lot line with an active dig, stacked by the decade it was built. One brick is ten buildings. The 1920s and 1930s are the tallest stacks: the same rowhouse and walk-up era as the building that fell.</p>
+  <div class="fig">
+    <svg id="wallSvg" viewBox="0 0 900 460" role="img" aria-label="Brick-stack chart of buildings next to excavation sites by decade built. The 1920s have the most, 907 buildings."></svg>
+    <div class="figbar"><div class="legend"><span><i class="sq" style="background:var(--brick)"></i>Built before 1940</span><span><i class="sq" style="background:var(--newer)"></i>Built 1940 or later</span></div><button class="rp" id="wallRp">Replay</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="kick">The complaints</div>
+  <h2>When neighbors call, most calls end with no violation</h2>
+  <p class="col">Since 2016, New Yorkers have filed __T_COMPL__ complaints that construction next door was undermining their building or leaving it unprotected. Each slip below stands for 100 of them, sorted by how the Buildings Department closed the complaint.</p>
+  <div class="fig">
+    <svg id="slipSvg" viewBox="0 0 900 300" role="img" aria-label="Complaint outcomes since 2016: 54 percent closed with no violation found."></svg>
+    <div class="figbar"><span class="cap">DOB complaint categories 03 (adjacent buildings not protected) and 14 (excavation undermining adjacent building), Jan. 2016 to Nov. 10, 2026. Outcome is the complaint's final disposition code.</span><button class="rp" id="slipRp">Replay</button></div>
+  </div>
+  <p class="col note">The rest of the record is quiet too. In the past year, 142 of the 1,555 active dig sites drew a complaint of this kind, or a complaint that a building was shaking or losing stability, at the site or at a building next door. The complaints filed this year about 2625 Bedford Ave. were about the demolition, not the digging.</p>
+</section>
+
+<section>
+  <div class="kick">Where</div>
+  <h2>Neighborhoods with the most old homes beside a dig</h2>
+  <div class="signs" id="signs"></div>
+  <p class="cap">Pre-1940 homes sharing a lot line with an active excavation, by neighborhood. Neighborhood names: NYC neighborhood tabulation areas.</p>
+</section>
+
+<section class="methods">
+  <div class="kick">How this was made</div>
+  <p><b>Active digs.</b> NYC Department of Buildings, DOB NOW: Build Approved Permits (data.cityofnewyork.us, rbx6-tga4), downloaded Nov. 18, 2026. A site is any tax lot with an Earth Work permit whose status is "Permit Issued" and whose expiration date had not passed. A permit means digging is allowed. It does not mean a crew is digging that day. The collapse site is not among the 1,555: its permits were put on hold after Nov. 11.</p>
+  <p><b>Next door.</b> Two lots count as neighbors when their tax lot outlines (Digital Tax Map, i38t-6if2) touch within 1.5 meters. 1,460 of the 1,555 sites matched a lot outline. Year built, floors and apartments come from PLUTO (64uk-42ks). PLUTO estimates the year for many older buildings, so treat decades as approximate. "Homes" means buildings with at least one residential unit.</p>
+  <p><b>Complaints.</b> DOB Complaints Received (eabe-havv). Complaint codes and outcome codes follow the department's published code lists (rev. 09/21). The outcome shown is the latest disposition, so a complaint that led to a stop-work order later lifted appears as "stop-work order, since lifted."</p>
+  <p><b>The block.</b> Filing dates and permit dates for 2625 Bedford Ave. come from DOB NOW job filings (w9ak-ipjd) and approved permits. The March stop-work order, the April violation and the May lifting are as the Buildings Department described them to ABC News. Toll and timing: NBC News and ABC News, Nov. 12, 2026. The cause of the collapse is under investigation.</p>
+</section>
+</div>
+
+<script>
+const D = __DATA__;
+const BORO = __BORO__;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = d3.format(',');
+const ease = d3.easeCubicInOut;
+
+function onView(el, fn){
+  if (RM){ fn(true); return; }
+  let done=false;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!done){done=true;fn(false);io.disconnect();}})},{threshold:.25});
+  io.observe(el);
+}
+function tween(ms, step, done){
+  if (RM){ step(1); done&&done(); return ()=>{}; }
+  const t0=performance.now(); let raf, stop=false;
+  const f=now=>{ if(stop) return; const t=Math.min(1,(now-t0)/ms); step(t); if(t<1) raf=requestAnimationFrame(f); else done&&done(); };
+  raf=requestAnimationFrame(f); return ()=>{stop=true;cancelAnimationFrame(raf);};
+}
+
+document.querySelectorAll('.stat b').forEach(b=>{
+  const n=+b.dataset.n; b.textContent=fmt(n);
+  onView(b,()=>tween(1600,t=>{b.textContent=fmt(Math.round(n*ease(t)))}));
+});
+
+(function(){
+  const svg=d3.select('#heroSvg'); const G=260;
+  const defs=svg.append('defs');
+  const pat=defs.append('pattern').attr('id','brickPat').attr('width',16).attr('height',8).attr('patternUnits','userSpaceOnUse');
+  pat.append('rect').attr('width',16).attr('height',8).style('fill','var(--brick)');
+  pat.append('path').attr('d','M0 7.5H16M8 0V4M0 4H16M4 4V8M12 4V8').style('stroke','var(--panel)').style('stroke-width',.7).style('opacity',.55).attr('fill','none');
+  const soilP=defs.append('pattern').attr('id','soilPat').attr('width',10).attr('height',10).attr('patternUnits','userSpaceOnUse');
+  soilP.append('rect').attr('width',10).attr('height',10).style('fill','var(--soil)');
+  soilP.append('circle').attr('cx',3).attr('cy',4).attr('r',1).style('fill','var(--soil2)');
+  soilP.append('circle').attr('cx',8).attr('cy',8).attr('r',.8).style('fill','var(--soil2)');
+  svg.append('rect').attr('x',0).attr('y',G).attr('width',960).attr('height',120).attr('fill','url(#soilPat)');
+  function bldg(x,w,h,floors,fill,op){
+    const g=svg.append('g').style('opacity',op);
+    g.append('rect').attr('x',x).attr('y',G-h).attr('width',w).attr('height',h).attr('fill',fill);
+    g.append('rect').attr('x',x-3).attr('y',G-h-6).attr('width',w+6).attr('height',6).style('fill','var(--ink)').style('opacity',.75);
+    const fh=h/floors;
+    for(let f=0;f<floors;f++) for(let i=0;i<4;i++){
+      const wx=x+14+i*((w-28)/4), wy=G-h+12+f*fh;
+      if(f===floors-1 && (i===1||i===2)) continue;
+      g.append('rect').attr('x',wx+4).attr('y',wy).attr('width',(w-28)/4-10).attr('height',fh-24).style('fill','var(--panel)').style('opacity',.9);
+    }
+    if(floors) g.append('rect').attr('x',x+w/2-16).attr('y',G-fh+12).attr('width',32).attr('height',fh-12).style('fill','var(--ink)').style('opacity',.55);
+    return g;
+  }
+  bldg(-10,150,170,3,'url(#brickPat)',.45);
+  bldg(740,230,150,3,'url(#brickPat)',.45);
+  const footL=svg.append('rect').attr('x',150).attr('y',G).attr('width',180).attr('height',26).style('fill','var(--newer)').style('opacity',.9);
+  const footR=svg.append('rect').attr('x',560).attr('y',G).attr('width',180).attr('height',26).style('fill','var(--newer)').style('opacity',.9);
+  const tilt=svg.append('g');
+  const L=tilt.append('g');
+  (function(){const x=150,w=180,h=156,floors=3;
+    L.append('rect').attr('x',x).attr('y',G-h).attr('width',w).attr('height',h).attr('fill','url(#brickPat)');
+    L.append('rect').attr('x',x-3).attr('y',G-h-6).attr('width',w+6).attr('height',6).style('fill','var(--ink)').style('opacity',.75);
+    const fh=h/floors;
+    for(let f=0;f<floors;f++) for(let i=0;i<4;i++){
+      if(f===floors-1) continue;
+      L.append('rect').attr('x',x+14+i*37+4).attr('y',G-h+12+f*fh).attr('width',27).attr('height',fh-24).style('fill','var(--panel)').style('opacity',.92);
+    }
+    L.append('rect').attr('x',x+10).attr('y',G-fh+10).attr('width',w-20).attr('height',fh-22).style('fill','var(--panel)').style('opacity',.92);
+    L.append('rect').attr('x',x+10).attr('y',G-fh+4).attr('width',w-20).attr('height',8).style('fill','var(--pit)').style('opacity',.0);
+  })();
+  const crack=tilt.append('path').attr('d','M326 258 L316 236 L324 214 L311 190 L319 166 L308 140 L314 112').attr('fill','none').style('stroke','var(--ink)').style('stroke-width',2.4).style('stroke-linejoin','bevel');
+  const cl=crack.node().getTotalLength(); crack.attr('stroke-dasharray',cl).attr('stroke-dashoffset',cl);
+  bldg(560,180,146,3,'url(#brickPat)',1);
+  const pit=svg.append('rect').attr('x',334).attr('y',G).attr('width',222).attr('height',0).style('fill','var(--panel)');
+  const shL=svg.append('line').attr('x1',334).attr('x2',334).attr('y1',G).attr('y2',G).style('stroke','var(--pit)').style('stroke-width',4);
+  const shR=svg.append('line').attr('x1',556).attr('x2',556).attr('y1',G).attr('y2',G).style('stroke','var(--pit)').style('stroke-width',4);
+  const fence=svg.append('g');
+  for(let x=336;x<556;x+=22) fence.append('rect').attr('x',x).attr('y',G-34).attr('width',20).attr('height',34).style('fill','var(--soil)').style('opacity',.55);
+  svg.append('line').attr('x1',0).attr('x2',960).attr('y1',G).attr('y2',G).style('stroke','var(--ink)').style('stroke-width',1.2);
+  const dlab=svg.append('text').attr('x',445).attr('y',G+20).attr('text-anchor','middle').style('font-size','13px').style('fill','var(--pit)').style('font-weight',500);
+  svg.append('text').attr('x',240).attr('y',50).attr('text-anchor','middle').style('font-size','13px').style('font-weight',500).text('Built 1930');
+  svg.append('text').attr('x',240).attr('y',67).attr('text-anchor','middle').style('font-size','12px').style('fill','var(--muted)').text('3 stories, store + 4 apartments');
+  svg.append('text').attr('x',445).attr('y',G-46).attr('text-anchor','middle').style('font-size','13px').style('font-weight',500).text('Excavation lot');
+  svg.append('text').attr('x',240).attr('y',G+44).attr('text-anchor','middle').style('font-size','12px').style('fill','var(--muted)').text('shallow footing');
+  const warn=svg.append('text').attr('x',20).attr('y',G+86).style('font-size','13px').style('fill','var(--brick)').style('font-weight',500).style('opacity',0).text('Nothing holds up the soil under the footing');
+  let stop=()=>{};
+  function run(){
+    stop();
+    stop=tween(6500,t=>{
+      const dig=Math.min(1,t/0.62), depth=104*ease(dig);
+      pit.attr('height',depth); shL.attr('y2',G+depth*0.25); shR.attr('y2',G+depth);
+      dlab.attr('y',G+Math.max(20,depth-8)).text(depth>20?`${(depth/104*14).toFixed(0)} ft down`:'');
+      const c=Math.max(0,(t-0.6)/0.3); crack.attr('stroke-dashoffset',cl*(1-Math.min(1,c)));
+      warn.style('opacity',Math.min(1,Math.max(0,(t-0.55)/0.1)));
+      const tl=Math.max(0,(t-0.82)/0.18); tilt.attr('transform',`rotate(${1.6*ease(Math.min(1,tl))} 330 286)`);
+      footL.attr('transform',`rotate(${1.6*ease(Math.min(1,tl))} 330 286)`);
+    });
+  }
+  onView(document.getElementById('hero'),run);
+  document.getElementById('heroRp').onclick=run;
+})();
+
+(function(){
+  const k=Math.cos(40.64*Math.PI/180);
+  const fc={type:'FeatureCollection',features:D.blk.map(b=>({type:'Feature',properties:b,geometry:xf(b.g)}))};
+  function xf(g){const m=c=>Array.isArray(c[0])?c.map(m):[c[0]*k,c[1]]; return {type:g.type,coordinates:m(g.coordinates)};}
+  const pr=d3.geoIdentity().reflectY(true).fitExtent([[20,20],[500,500]],fc); const path=d3.geoPath(pr);
+  const svg=d3.select('#blockSvg');
+  const SITE='3052110074', HIT='3052110073', VAC=['3052110072','3052110071','3052110070'];
+  const hp=svg.append('defs').append('pattern').attr('id','pitHatch').attr('width',8).attr('height',8).attr('patternUnits','userSpaceOnUse').attr('patternTransform','rotate(45)');
+  hp.append('rect').attr('width',8).attr('height',8).style('fill','var(--pit)');
+  hp.append('rect').attr('width',3).attr('height',8).style('fill','var(--panel)').style('opacity',.5);
+  const lots=svg.append('g').selectAll('path').data(fc.features).join('path').attr('d',path)
+    .style('stroke','var(--panel)').style('stroke-width',1.6);
+  const lab=svg.append('g');
+  const tl=[
+    {d:'Nov. 6, 2025',t:'Owner files to demolish the one-story building on the lot.',s:'DOB NOW filing',st:0},
+    {d:'Jan. 15, 2026',t:'Owner files plans for a nine-story building with a cellar. As of Nov. 18 the building plans show no approval.',s:'DOB NOW filing',st:0},
+    {d:'Mar. 13, 2026',t:'Demolition permit issued.',s:'DOB NOW permit',st:1},
+    {d:'March 2026',t:'Stop-work order: demolition was underway without adequate overhead protection for the neighbors.',s:'DOB, via ABC News',st:1},
+    {d:'April 2026',t:'Inspectors find demolition going on despite the order. Another violation.',s:'DOB, via ABC News',st:1},
+    {d:'May 2026',t:'Stop-work order lifted after the violations were corrected.',s:'DOB, via ABC News',st:2},
+    {d:'June 3, 2026',t:'Foundation and earthwork plans approved.',s:'DOB NOW filing',st:2},
+    {d:'Sept. 9, 2026',t:'Earthwork, foundation and excavation-support permits issued.',s:'DOB NOW filing',st:3},
+    {d:'Nov. 11, 2026, 4 p.m.',t:'1321 Flatbush Ave. collapses into the excavation. Eight dead, 18 injured.',s:'NBC News, ABC News',st:4,dead:1},
+    {d:'Nov. 11 to 13, 2026',t:'Vacate orders for 1321 to 1327 Flatbush. All filings for the lot put on hold.',s:'DOB complaints, DOB NOW',st:5}
+  ];
+  const ol=d3.select('#tl').selectAll('li').data(tl).join('li').attr('tabindex',0).attr('role','button')
+    .classed('dead',d=>!!d.dead)
+    .html(d=>`<div class="d">${d.d}</div><div class="t">${d.t}</div><div class="s">${d.s}</div>`)
+    .on('click',(e,d)=>{stopAuto();show(tl.indexOf(d));})
+    .on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stopAuto();show(tl.indexOf(d));}});
+  function fill(f,st){
+    const b=f.properties.bbl, yb=f.properties.yb;
+    if(b===SITE) return st===0?'var(--newer)':st===1?'var(--soil)':st===2?'var(--soil)':'url(#pitHatch)';
+    if(!yb) return 'var(--rule)';
+    return yb<1940?'var(--brick)':'var(--newer)';
+  }
+  function show(i){
+    const st=tl[i].st;
+    ol.classed('on',(d,j)=>j<=i).classed('cur',(d,j)=>j===i);
+    lots.transition().duration(RM?0:500).style('fill',f=>fill(f,st))
+      .style('opacity',f=>st>=4&&f.properties.bbl===HIT?0.25:1);
+    lab.selectAll('*').remove();
+    const c=f=>path.centroid(fc.features.find(x=>x.properties.bbl===f));
+    const [sx,sy]=c(SITE), [hx,hy]=c(HIT);
+    lab.append('text').attr('x',sx).attr('y',sy+4).attr('text-anchor','middle').style('font-size','12px').style('font-weight',500)
+      .style('fill',st>=3?'var(--ink)':'var(--signink)').style('paint-order','stroke').style('stroke',st>=3?'var(--panel)':'none').style('stroke-width',3)
+      .text(st===0?'1-story building':st<3?'lot cleared':'excavation');
+    const hf=fc.features.find(x=>x.properties.bbl===HIT);
+    lab.append('path').attr('d',path(hf)).attr('fill','none').style('stroke',st>=4?'var(--brick)':'var(--ink)').style('stroke-width',st>=4?3:2).style('stroke-dasharray',st>=4?'5 3':null);
+    lab.append('text').attr('x',hx-60).attr('y',hy+4).attr('text-anchor','end').style('font-size','12px').style('font-weight',500).text('1321 Flatbush Ave.')
+      .style('paint-order','stroke').style('stroke','var(--panel)').style('stroke-width',4);
+    lab.append('text').attr('x',hx-60).attr('y',hy+18).attr('text-anchor','end').style('font-size','11px').style('fill','var(--muted)').text(st>=4?'collapsed Nov. 11':'built 1930, 4 apartments')
+      .style('paint-order','stroke').style('stroke','var(--panel)').style('stroke-width',4);
+    if(st>=5) VAC.forEach(v=>{const f=fc.features.find(x=>x.properties.bbl===v); if(f) lab.append('path').attr('d',path(f)).attr('fill','none').style('stroke','var(--ink)').style('stroke-width',1.5).style('stroke-dasharray','2 2');});
+  }
+  lots.append('title').text(f=>`${f.properties.addr||'Lot'}${f.properties.yb?`, built ${f.properties.yb}`:''}${f.properties.u?`, ${f.properties.u} apartments`:''}`);
+  let timer=null; function stopAuto(){if(timer){clearInterval(timer);timer=null;}}
+  function auto(){stopAuto(); if(RM){show(tl.length-1);return;} let i=0; show(0); timer=setInterval(()=>{i++; if(i>=tl.length){stopAuto();return;} show(i);},1500);}
+  show(tl.length-1);
+  onView(document.getElementById('blockSvg'),auto);
+  document.getElementById('blockRp').onclick=auto;
+})();
+
+(function(){
+  const k=Math.cos(40.7*Math.PI/180);
+  const xf=g=>{const m=c=>Array.isArray(c[0])?c.map(m):[c[0]*k,c[1]]; return {type:g.type,coordinates:m(g.coordinates)};};
+  const fc={type:'FeatureCollection',features:BORO.features.map(f=>({type:'Feature',properties:f.properties,geometry:xf(f.geometry)}))};
+  const pr=d3.geoIdentity().reflectY(true).fitExtent([[10,10],[890,810]],fc); const path=d3.geoPath(pr);
+  const P=(lon,lat)=>pr([lon*k,lat]);
+  const svg=d3.select('#mapSvg');
+  svg.append('g').selectAll('path').data(fc.features).join('path').attr('d',path).style('fill','var(--bg)').style('stroke','var(--rule)').style('stroke-width',1);
+  const lbl={Manhattan:[-74.03,40.79],Bronx:[-73.86,40.885],Brooklyn:[-73.99,40.625],Queens:[-73.77,40.73],'Staten Island':[-74.24,40.635]};
+  Object.entries(lbl).forEach(([n,[a,b]])=>{const [x,y]=P(a,b); svg.append('text').attr('x',x).attr('y',y).attr('text-anchor','middle').style('font-family','var(--display)').style('font-size','17px').style('font-weight',600).style('letter-spacing','.08em').style('fill','var(--muted)').text(n.toUpperCase());});
+  const sites=D.sites.map(s=>({x:P(s[0],s[1])[0],y:P(s[0],s[1])[1],s}));
+  const nbs=D.nb.map(n=>({x:P(n[0],n[1])[0],y:P(n[0],n[1])[1],n})).sort((a,b)=>a.n[2]-b.n[2]);
+  const gS=svg.append('g'), gN=svg.append('g');
+  gS.selectAll('rect').data(sites).join('rect').attr('x',d=>d.x-2.6).attr('y',d=>d.y-2.6).attr('width',5.2).attr('height',5.2).style('fill','var(--pit)').style('opacity',.9);
+  const dots=gN.selectAll('circle').data(nbs).join('circle').attr('cx',d=>d.x).attr('cy',d=>d.y).attr('r',2.1).style('fill','var(--brick)').style('stroke','var(--panel)').style('stroke-width',.6);
+  const [fx,fy]=P(-73.9538,40.6390);
+  const call=svg.append('g');
+  call.append('circle').attr('cx',fx).attr('cy',fy).attr('r',9).attr('fill','none').style('stroke','var(--ink)').style('stroke-width',1.6);
+  call.append('line').attr('x1',fx+8).attr('y1',fy+6).attr('x2',fx+60).attr('y2',fy+70).style('stroke','var(--ink)');
+  call.append('text').attr('x',fx+64).attr('y',fy+76).style('font-size','13px').style('font-weight',500).text('1321 Flatbush Ave.');
+  call.append('text').attr('x',fx+64).attr('y',fy+92).style('font-size','12px').style('fill','var(--muted)').text('collapsed Nov. 11');
+  const yr=svg.append('text').attr('x',40).attr('y',120).style('font-family','var(--display)').style('font-size','64px').style('font-weight',700).style('fill','var(--brick)').style('opacity',.85);
+  const yrl=svg.append('text').attr('x',42).attr('y',142).style('font-size','12px').style('fill','var(--muted)');
+  let stop=()=>{};
+  function run(){
+    stop(); const y0=1850,y1=1939;
+    stop=tween(5200,t=>{
+      const y=Math.round(y0+(y1-y0)*t);
+      dots.style('opacity',d=>d.n[2]<=y?1:0);
+      const c=nbs.filter(d=>d.n[2]<=y).length;
+      yr.text(y); yrl.text(`${fmt(c)} homes built by then`);
+    },()=>{yr.text('1939'); yrl.text(`${fmt(nbs.length)} pre-1940 homes next to a dig`);});
+  }
+  onView(document.getElementById('mapFig'),run);
+  document.getElementById('mapRp').onclick=run;
+  const tip=document.getElementById('mapTip'); const fig=document.getElementById('mapFig');
+  const all=sites.map(d=>({...d,t:'s'})).concat(nbs.map(d=>({...d,t:'n'})));
+  const del=d3.Delaunay.from(all,d=>d.x,d=>d.y);
+  const ring=svg.append('circle').attr('r',7).attr('fill','none').style('stroke','var(--ink)').style('stroke-width',1.5).style('opacity',0);
+  svg.on('pointermove',e=>{
+    const [mx,my]=d3.pointer(e); const i=del.find(mx,my); const d=all[i];
+    if(Math.hypot(d.x-mx,d.y-my)>18){tip.style.opacity=0;ring.style('opacity',0);return;}
+    ring.attr('cx',d.x).attr('cy',d.y).style('opacity',1);
+    tip.innerHTML=d.t==='s'?`<b>${d.s[6]||'Excavation site'}</b><br>${d.s[7]}<br>Earthwork permit since ${d.s[8]}<br>${d.s[3]} buildings next door, ${d.s[4]} homes built before 1940`
+      :`<b>${d.n[5]}</b><br>Built ${d.n[2]}, ${d.n[4]} floors<br>${d.n[3]} apartment${d.n[3]===1?'':'s'}<br>Shares a lot line with an active dig`;
+    const r=fig.getBoundingClientRect(), sr=svg.node().getBoundingClientRect();
+    let px=e.clientX-r.left+14, py=e.clientY-r.top+14; if(px>r.width-250) px-=270;
+    tip.style.left=px+'px'; tip.style.top=py+'px'; tip.style.opacity=1;
+  }).on('pointerleave',()=>{tip.style.opacity=0;ring.style('opacity',0);});
+  const tb=d3.select('#borTbl tbody');
+  D.bor.forEach(b=>tb.append('tr').html(`<td>${b.name}</td><td>${fmt(b.sites)}</td><td>${fmt(b.adj)}</td><td>${fmt(b.old)}</td><td>${fmt(b.oldUnits)}</td>`));
+  tb.append('tr').style('font-weight','500').html(`<td>New York City</td><td>${fmt(D.tot.sites)}</td><td>${fmt(D.tot.adj)}</td><td>${fmt(D.tot.oldRes)}</td><td>${fmt(D.tot.oldUnits)}</td>`);
+})();
+
+(function(){
+  const svg=d3.select('#wallSvg'); const W=900,H=460,m={l:40,r:10,t:96,b:40};
+  const dec=D.dec; const x=d3.scaleBand().domain(dec.map(d=>d.dc)).range([m.l,W-m.r]).padding(.14);
+  const per=10, bh=2.6, gap=0.8; const base=H-m.b;
+  const bricks=[];
+  dec.forEach(d=>{const n=Math.round(d.n/per); for(let i=0;i<n;i++) bricks.push({dc:d.dc,i,old:d.dc<1940});});
+  const bw=x.bandwidth();
+  const g=svg.append('g');
+  const r=g.selectAll('rect').data(bricks).join('rect')
+    .attr('x',d=>x(d.dc)+(d.i%2?bw*0.04:0)).attr('width',bw*0.96).attr('height',bh)
+    .attr('y',d=>base-(d.i+1)*(bh+gap)).attr('rx',.6)
+    .style('fill',d=>d.old?'var(--brick)':'var(--newer)');
+  svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',base+1).attr('y2',base+1).style('stroke','var(--ink)');
+  svg.append('g').selectAll('text').data(dec).join('text').attr('x',d=>x(d.dc)+bw/2).attr('y',base+18).attr('text-anchor','middle').style('font-size','11px').style('fill','var(--muted)')
+    .text(d=>d.dc===1850?'≤1850s':(d.dc%20===0||d.dc===1930?`${d.dc}s`:''));
+  svg.append('g').selectAll('text').data(dec.filter(d=>d.n>=300)).join('text').attr('x',d=>x(d.dc)+bw/2).attr('y',d=>base-Math.round(d.n/per)*(bh+gap)-8).attr('text-anchor','middle').style('font-size','12px').style('font-weight',500).text(d=>fmt(d.n));
+  const c30=x(1930)+bw/2, top30=base-Math.round(dec.find(d=>d.dc===1930).n/per)*(bh+gap);
+  svg.append('line').attr('x1',c30).attr('x2',c30+60).attr('y1',top30-4).attr('y2',top30-40).style('stroke','var(--ink)');
+  svg.append('text').attr('x',c30+64).attr('y',top30-42).style('font-size','12px').text('1321 Flatbush Ave. was built in 1930');
+  const xs=x(1940)-x.step()*x.padding()/2;
+  svg.append('line').attr('x1',xs).attr('x2',xs).attr('y1',14).attr('y2',base).style('stroke','var(--muted)').style('stroke-dasharray','3 3');
+  svg.append('text').attr('x',xs-8).attr('y',24).attr('text-anchor','end').style('font-size','13px').style('font-weight',500).style('fill','var(--brick)').text(`${fmt(D.tot.old)} before 1940 (${Math.round(D.tot.old/D.tot.adj*100)}%)`);
+  svg.append('text').attr('x',xs+8).attr('y',24).style('font-size','13px').style('fill','var(--muted)').text(`${fmt(D.tot.adj-D.tot.old)} from 1940 on`);
+  svg.append('text').attr('x',W-m.r).attr('y',base+34).attr('text-anchor','end').style('font-size','11px').style('fill','var(--muted)').text('One brick = 10 buildings');
+  let stop=()=>{};
+  function run(){stop(); const maxI=d3.max(bricks,d=>d.i);
+    stop=tween(3000,t=>{const lvl=t*(maxI+6); r.style('opacity',d=>d.i<lvl?1:0).attr('transform',d=>{const p=Math.max(0,Math.min(1,lvl-d.i)); return `translate(0,${(1-p)*-14})`;});});}
+  onView(svg.node(),run); document.getElementById('wallRp').onclick=run;
+})();
+
+(function(){
+  const svg=d3.select('#slipSvg'); const W=900,H=300;
+  const order=['No violation found','Stop-work order, since lifted','Violation or stop-work order','Inspector could not get in','Other or referred'];
+  const tot=d3.sum(order,o=>D.out[o]||0);
+  const cols=order.map(o=>({o,n:D.out[o]||0,slips:Math.round((D.out[o]||0)/100)}));
+  const x=d3.scaleBand().domain(order).range([10,W-10]).padding(.12); const bw=x.bandwidth();
+  const per=6, sw=(bw-10)/per, sh=11, base=H-70;
+  const slips=[]; cols.forEach(c=>{for(let i=0;i<c.slips;i++) slips.push({o:c.o,i,first:c.o===order[0]});});
+  svg.append('g').selectAll('rect').data(cols).join('rect').attr('x',d=>x(d.o)).attr('y',base).attr('width',bw).attr('height',6).style('fill','var(--ink)').style('opacity',.7);
+  const s=svg.append('g').selectAll('rect').data(slips).join('rect')
+    .attr('x',d=>x(d.o)+5+(d.i%per)*sw).attr('y',d=>base-4-(Math.floor(d.i/per)+1)*(sh+2)).attr('width',sw-2).attr('height',sh).attr('rx',1)
+    .style('fill',d=>d.first?'var(--muted)':d.o.startsWith('Violation')||d.o.startsWith('Stop')?'var(--pit)':'var(--rule)')
+    .style('stroke','var(--panel)').style('stroke-width',.5);
+  const lab=svg.append('g').selectAll('g').data(cols).join('g').attr('transform',d=>`translate(${x(d.o)},${base+24})`);
+  lab.append('text').style('font-size','13px').style('font-weight',500).text(d=>`${Math.round(d.n/tot*100)}%  ${fmt(d.n)}`);
+  lab.each(function(d){const words=d.o.split(' '); const t=d3.select(this).append('text').attr('y',18).style('font-size','12px').style('fill','var(--muted)'); let line='',ln=0; const lines=[]; words.forEach(w=>{if((line+' '+w).trim().length>(bw/7.2)){lines.push(line.trim());line=w;}else line+=' '+w;}); lines.push(line.trim()); lines.forEach((l,j)=>t.append('tspan').attr('x',0).attr('dy',j?14:0).text(l));});
+  const top0=base-4-Math.ceil(cols[0].slips/per)*(sh+2);
+  svg.append('text').attr('x',x(order[0])).attr('y',top0-12).style('font-size','13px').style('font-weight',500).text('Inspector found nothing to cite at the time');
+  let stop=()=>{};
+  function run(){stop(); stop=tween(2800,t=>{s.style('opacity',(d,j)=>{const k=d.i/ (cols.find(c=>c.o===d.o).slips||1); return k<t*1.08?1:0;});});}
+  onView(svg.node(),run); document.getElementById('slipRp').onclick=run;
+})();
+
+(function(){
+  const box=d3.select('#signs'); const mx=d3.max(D.ntas,d=>d.old);
+  const rows=box.selectAll('div').data(D.ntas).join('div').attr('class','sgn');
+  rows.append('div').attr('class','plate').attr('title',d=>d.nta).text(d=>d.nta.replace('Carroll Gardens-Cobble Hill-Gowanus-Red Hook','Carroll Gdns-Gowanus-Red Hook'));
+  const r=rows.append('div').attr('class','row');
+  const bars=r.append('div').attr('class','bar').attr('data-w',d=>d.old/mx*100);
+  r.append('span').text(d=>`${d.old} homes · ${d.sites} sites`);
+  const set=t=>bars.style('width',function(){return `calc(${(+this.dataset.w)*t}% * .62)`;});
+  set(1);
+  onView(document.getElementById('signs'),()=>tween(1400,t=>set(ease(t))));
+})();
+</script>
